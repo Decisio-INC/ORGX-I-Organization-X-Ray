@@ -5,8 +5,19 @@ import { DIMENSION_KEYS, DIMENSION_METADATA } from "@/lib/domain/types";
 export const metadata: Metadata = {
   title: "Organization X-Ray (ORGX)",
   description:
-    "Understand your organization. Identify what slows it down. Discover how to make it work better.",
+    "Understand your organization. Identify what slows it down. Discover how to design an adaptive, human-agent operating model.",
 };
+
+const ALL_MODULES = [
+  { code: "01", name: "ORGX — Organization X-Ray", href: "/auth/sign-up", role: "Core 6-dimension diagnostic & 30/60/90-day roadmap" },
+  { code: "02", name: "Future of Work Radar", href: "/radar", role: "Continuous strategic foresight & operating-model signals" },
+  { code: "03", name: "Video-to-Intelligence", href: "/media-intelligence", role: "Rights-verified executive media synthesis & exports" },
+  { code: "04", name: "AI Readiness Audit", href: "/ai-readiness", role: "Five-pillar governance, blocker detection & pilot design" },
+  { code: "05", name: "AI Organization Designer", href: "/org-designer", role: "Target organizational topologies & decision-right shifts" },
+  { code: "06", name: "Human-Agent Team Simulator", href: "/team-simulator", role: "Throughput, supervision ratios & bottleneck modeling" },
+  { code: "07", name: "AI Automation ROI Calculator", href: "/roi-calculator", role: "Sensitivity analysis, payback period & failure-cost checks" },
+  { code: "08", name: "Strategic Futures Simulator", href: "/futures-simulator", role: "Scenario forecasting across macro, competitive & AI regimes" },
+];
 
 export default function ProductPage() {
   return (
@@ -15,24 +26,25 @@ export default function ProductPage() {
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
           Flagship Product · ORGX
         </p>
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--ink-primary)]">
+        <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--ink-primary)] leading-[1.1]">
           Understand your organization. Identify what slows it down.
         </h1>
-        <p className="text-lg text-[var(--ink-secondary)]">
-          ORGX translates structural, decision-making, operational, and AI
-          readiness signals into an evidence-linked diagnostic built for
-          founders and executives scaling from 10 to 200 people.
+        <p className="text-lg text-[var(--ink-secondary)] leading-relaxed">
+          ORGX translates structural coupling, decision-right ambiguity,
+          operational friction, and automation readiness into an evidence-linked
+          diagnostic built for founders and executives scaling from 10 to 200
+          people.
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
           <Link
             href="/auth/sign-up"
-            className="px-5 py-3 text-sm font-semibold text-white bg-[var(--accent-primary)] rounded-md"
+            className="px-5 py-3 text-sm font-semibold text-white bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-md transition-colors"
           >
             Run Your Organization X-Ray
           </Link>
           <Link
             href="/sample-report"
-            className="px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-md"
+            className="px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] bg-[var(--bg-surface)] border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] rounded-md transition-colors"
           >
             Explore a Sample Report
           </Link>
@@ -40,19 +52,27 @@ export default function ProductPage() {
       </header>
 
       <section className="space-y-6">
-        <h2 className="font-serif text-2xl font-semibold">
-          What ORGX Diagnoses
-        </h2>
+        <div className="space-y-2">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+            Diagnostic Taxonomy
+          </p>
+          <h2 className="font-serif text-2xl font-semibold">
+            What ORGX Diagnoses Across Your Operating System
+          </h2>
+        </div>
         <div className="grid gap-4 md:grid-cols-2">
-          {DIMENSION_KEYS.map((key) => {
+          {DIMENSION_KEYS.map((key, idx) => {
             const dim = DIMENSION_METADATA[key];
             return (
               <div
                 key={key}
                 className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-6 space-y-2"
               >
+                <span className="font-mono text-xs text-[var(--accent-primary)] font-semibold">
+                  0{idx + 1}
+                </span>
                 <h3 className="font-semibold text-lg">{dim.label}</h3>
-                <p className="text-sm text-[var(--ink-secondary)]">
+                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
                   {dim.description}
                 </p>
               </div>
@@ -61,16 +81,44 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-8 space-y-4">
-        <h2 className="font-serif text-2xl font-semibold">
-          Shared Intelligence Platform Architecture
-        </h2>
-        <p className="text-sm text-[var(--ink-secondary)] max-w-3xl">
-          ORGX is the first module on our Organizational Intelligence Engine.
-          Every assessment produces a versioned Canonical Diagnostic JSON
-          object designed to power future modules—including AI Readiness
-          Audits, AI Organization Design, and Human-Agent Team Simulation.
-        </p>
+      <section
+        id="suite"
+        className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl p-8 space-y-6"
+      >
+        <div className="space-y-2 max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
+            Canonical Schema v1.1.0
+          </p>
+          <h2 className="font-serif text-2xl font-semibold">
+            Shared Organizational Intelligence Engine
+          </h2>
+          <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            ORGX anchors an 8-module suite sharing the same tenant isolation,
+            evidence ledger, and bounded specialist-agent runtime—so insights
+            flow seamlessly from baseline diagnosis to operating-model design
+            and scenario stress testing.
+          </p>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {ALL_MODULES.map((m) => (
+            <Link
+              key={m.code}
+              href={m.href}
+              className="block p-4 rounded-lg border border-[var(--border-hairline)] hover:border-[var(--accent-primary)] bg-[var(--bg-canvas)] transition-colors space-y-1.5"
+            >
+              <span className="font-mono text-[11px] font-semibold text-[var(--accent-primary)]">
+                MODULE {m.code}
+              </span>
+              <h3 className="font-semibold text-sm text-[var(--ink-primary)]">
+                {m.name}
+              </h3>
+              <p className="text-xs text-[var(--ink-secondary)] leading-snug">
+                {m.role}
+              </p>
+            </Link>
+          ))}
+        </div>
       </section>
     </div>
   );

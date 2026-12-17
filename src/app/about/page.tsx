@@ -13,34 +13,49 @@ export default function AboutPage() {
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
           About ORGX
         </p>
-        <h1 className="font-serif text-4xl font-semibold">
-          Organizations are complex adaptive systems, not static org charts.
+        <h1 className="font-serif text-4xl font-semibold leading-tight">
+          Organizations are complex adaptive systems, not static reporting hierarchies.
         </h1>
       </header>
 
       <div className="space-y-5 text-[var(--ink-secondary)] leading-relaxed">
         <p>
-          Most growing companies fail to scale smoothly because they respond to
-          coordination complexity with 20th-century mechanistic reflexes:
-          adding management layers, multiplying status meetings, and routing
-          every edge decision back through the founder.
+          Most scaling enterprises lose velocity not because talent degrades,
+          but because their internal architecture fails Ashby&apos;s Law of
+          Requisite Variety: coordination demand accelerates exponentially while
+          their operating model clings to mechanistic reflexes—adding management
+          layers, multiplying alignment rituals, and routing reversible
+          decisions back through the founder.
         </p>
         <p>
-          ORGX was created as an{" "}
+          ORGX was engineered as an{" "}
           <strong className="text-[var(--ink-primary)]">
             AI-native, born-global Organizational Intelligence Company
           </strong>{" "}
-          to make deep operating-model diagnostics accessible without
-          months-long consulting engagements.
+          to turn organizational design, decision architecture, and human-agent
+          transformation into repeatable, evidence-linked software intelligence—without
+          traditional consulting latency or opacity.
         </p>
         <h2 className="font-serif text-2xl font-semibold text-[var(--ink-primary)] pt-4">
           Our Intellectual Foundation
         </h2>
-        <ul className="list-disc pl-5 space-y-2">
-          <li>From rigid hierarchies to flatter, modular value streams.</li>
-          <li>From centralized approvals to explicit distributed decision rights.</li>
-          <li>From synchronous calendar gridlock to high-bandwidth async flow.</li>
-          <li>From human-only execution to well-governed human-agent teams.</li>
+        <ul className="list-disc pl-5 space-y-2.5">
+          <li>
+            <strong className="text-[var(--ink-primary)]">From rigid hierarchies to modular value streams:</strong>{" "}
+            minimizing structural coupling and cross-team handoff drag.
+          </li>
+          <li>
+            <strong className="text-[var(--ink-primary)]">From centralized approvals to explicit decision rights:</strong>{" "}
+            separating irreversible bets from reversible operational autonomy.
+          </li>
+          <li>
+            <strong className="text-[var(--ink-primary)]">From calendar gridlock to observable flow:</strong>{" "}
+            replacing synchronous status supervision with asynchronous clarity.
+          </li>
+          <li>
+            <strong className="text-[var(--ink-primary)]">From human-only execution to governed human-agent systems:</strong>{" "}
+            deploying agents on standardized workflows with measurable unit economics and explicit human exception gates.
+          </li>
         </ul>
       </div>
     </div>

@@ -16,13 +16,14 @@ export default function PricingPage() {
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
           Transparent Self-Service Pricing
         </p>
-        <h1 className="font-serif text-4xl font-semibold">
-          Organizational intelligence without consulting retainers
+        <h1 className="font-serif text-4xl font-semibold leading-tight">
+          Boardroom-grade organizational intelligence without consulting retainers
         </h1>
-        <p className="text-[var(--ink-secondary)]">
-          Start with a free preview, unlock a full one-time Organization X-Ray,
-          or subscribe to Pro for recurring diagnostics and executive decks.
-          Pricing tiers are initial commercial hypotheses.
+        <p className="text-[var(--ink-secondary)] leading-relaxed">
+          Begin with an exploratory preview, commission a one-time Explorer
+          Organization X-Ray, or subscribe to Pro for longitudinal diagnostics,
+          PowerPoint executive decks, and full intelligence-suite access.
+          Published tiers represent initial commercial hypotheses.
         </p>
       </header>
 
@@ -43,7 +44,7 @@ export default function PricingPage() {
                 <div>
                   <h2 className="font-semibold text-lg">{plan.name}</h2>
                   <div className="flex items-baseline gap-1.5 mt-2">
-                    <span className="font-mono text-3xl font-semibold">
+                    <span className="font-mono text-3xl font-semibold tabular-nums">
                       ${plan.priceUsd}
                     </span>
                     <span className="text-xs text-[var(--ink-muted)] font-mono">

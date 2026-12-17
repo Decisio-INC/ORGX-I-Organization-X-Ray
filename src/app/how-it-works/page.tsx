@@ -11,27 +11,27 @@ export default function HowItWorksPage() {
   const steps = [
     {
       step: "01",
-      title: "Company Context & Adaptive Intake",
+      title: "Contextual Telemetry & Adaptive Intake",
       detail:
-        "You register your organization profile (stage, headcount band, operating model, core challenge). The questionnaire adapts indicators to your company scale and takes ~15–20 minutes, with continuous save and resume.",
+        "You anchor your organizational profile—growth stage, headcount band, operating topology, and primary scaling constraint. The questionnaire adapts its indicator set to your company scale and completes in ~15–20 minutes with continuous save and resume.",
     },
     {
       step: "02",
-      title: "Deterministic Scoring & Contradiction Detection",
+      title: "Deterministic Scoring & Contradiction Matrix",
       detail:
-        "Pure, versioned TypeScript rules (Methodology v1.0.0) compute 0–100 dimension scores, maturity bands, evidence coverage, confidence levels, and structural contradictions—for example, claiming clear decision rights while approvals stall on the founder.",
+        "Pure, versioned TypeScript rules (Methodology v1.0.0) compute 0–100 dimension indices, maturity bands, evidence coverage, confidence bounds, and structural contradictions—such as claiming distributed decision rights while reversible approvals queue behind the founder.",
     },
     {
       step: "03",
-      title: "Bounded Specialist Agent Pipeline",
+      title: "Bounded Specialist Agent Synthesis",
       detail:
-        "Specialist agents (Organizational Analyst, Decision Intelligence, Process Intelligence, AI Opportunity, Organization Designer, and QA Gate) interpret evidence items while strictly distinguishing Fact, Inference, and Hypothesis.",
+        "Six bounded specialist agents (Organizational Analyst, Decision Intelligence, Process Intelligence, AI Opportunity, Organization Designer, and an automated QA Gate) synthesize findings while enforcing strict epistemic tags: Fact, Inference, or Hypothesis.",
     },
     {
       step: "04",
-      title: "Canonical Diagnostic Output",
+      title: "Single-Source Canonical Diagnostic Output",
       detail:
-        "A single SHA-256 checksummed Canonical Diagnostic Object drives the interactive dashboard, prioritized recommendations, and executive exports so every deliverable remains 100% consistent.",
+        "A SHA-256 checksummed Canonical Diagnostic Object (Schema v1.1.0) serves as the single source of truth across the interactive dashboard, prioritized transformation roadmap, executive PDF briefing, and 15-slide PowerPoint deck.",
     },
   ];
 

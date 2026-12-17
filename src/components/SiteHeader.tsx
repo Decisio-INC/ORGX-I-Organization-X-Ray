@@ -3,22 +3,66 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 
 interface SiteHeaderProps {
   user: { fullName: string; email: string } | null;
 }
 
-const NAV_LINKS = [
+const SUITE_MODULES = [
+  {
+    href: "/product",
+    code: "01",
+    label: "Organization X-Ray",
+    detail: "6-dimension deterministic diagnostic & transformation blueprint",
+  },
+  {
+    href: "/radar",
+    code: "02",
+    label: "Future of Work Radar",
+    detail: "Continuous foresight intelligence on agentic operating models",
+  },
+  {
+    href: "/media-intelligence",
+    code: "03",
+    label: "Video-to-Intelligence",
+    detail: "Structured strategic synthesis from leadership & board media",
+  },
+  {
+    href: "/ai-readiness",
+    code: "04",
+    label: "AI Readiness Audit",
+    detail: "Five-pillar governance, data & bounded-pilot assessment",
+  },
+  {
+    href: "/org-designer",
+    code: "05",
+    label: "AI Organization Designer",
+    detail: "Adaptive topologies, span of control & decision-right matrices",
+  },
+  {
+    href: "/team-simulator",
+    code: "06",
+    label: "Human-Agent Team Sim",
+    detail: "Throughput, reviewer bottlenecks & supervision-ratio stress tests",
+  },
+  {
+    href: "/roi-calculator",
+    code: "07",
+    label: "Automation ROI Calc",
+    detail: "Risk-adjusted payback, net value & failure-cost modeling",
+  },
+  {
+    href: "/futures-simulator",
+    code: "08",
+    label: "Strategic Futures Sim",
+    detail: "Multi-horizon resilience scenarios under macro & AI shocks",
+  },
+];
+
+const PRIMARY_LINKS = [
   { href: "/product", label: "Organization X-Ray" },
-  { href: "/radar", label: "Work Radar" },
-  { href: "/media-intelligence", label: "Media Intel" },
-  { href: "/ai-readiness", label: "AI Readiness" },
-  { href: "/org-designer", label: "Org Designer" },
-  { href: "/team-simulator", label: "Team Sim" },
-  { href: "/roi-calculator", label: "ROI Calc" },
-  { href: "/futures-simulator", label: "Futures" },
-  { href: "/how-it-works", label: "How It Works" },
+  { href: "/how-it-works", label: "Methodology" },
   { href: "/sample-report", label: "Sample Report" },
   { href: "/pricing", label: "Pricing" },
   { href: "/insights", label: "Insights" },
@@ -31,6 +75,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
+  const suiteRef = useRef<HTMLDivElement>(null);
   const [isWide, setIsWide] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -72,6 +117,13 @@ export function SiteHeader({ user }: SiteHeaderProps) {
     return () => ro.disconnect();
   }, [user, pathname]);
 
+  useEffect(() => {
+    (suiteRef.current as (HTMLDivElement & { hidePopover?: () => void }) | null)?.hidePopover?.();
+    if (!isWide) {
+      (menuRef.current as (HTMLUListElement & { hidePopover?: () => void }) | null)?.hidePopover?.();
+    }
+  }, [pathname, isWide]);
+
   async function handleSignOut() {
     setLoggingOut(true);
     try {
@@ -101,7 +153,71 @@ export function SiteHeader({ user }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-3">
+        <nav aria-label="Primary" className="flex items-center gap-2">
+          {isWide && (
+            <div className="relative">
+              <button
+                type="button"
+                className="suite-button inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap rounded-md transition-colors cursor-pointer"
+                {...({
+                  popovertarget: "suite-popover",
+                  popovertargetaction: "toggle",
+                } as Record<string, string>)}
+                aria-controls="suite-popover"
+              >
+                <span>Suite</span>
+                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+              <div
+                id="suite-popover"
+                ref={suiteRef}
+                popover="auto"
+                className="suite-popover"
+              >
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--border-hairline)]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                    Shared Organizational Intelligence Engine · 8 Modules
+                  </span>
+                  <Link
+                    href="/product#suite"
+                    className="text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+                  >
+                    Overview →
+                  </Link>
+                </div>
+                <div className="grid gap-1.5 sm:grid-cols-2">
+                  {SUITE_MODULES.map((mod) => {
+                    const active = pathname === mod.href;
+                    return (
+                      <Link
+                        key={mod.href}
+                        href={mod.href}
+                        aria-current={active ? "page" : undefined}
+                        className={`block p-2.5 rounded-md border transition-colors ${
+                          active
+                            ? "border-[var(--accent-primary)] bg-[var(--bg-subtle)]"
+                            : "border-transparent hover:border-[var(--border-hairline)] hover:bg-[var(--bg-canvas)]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[10px] text-[var(--accent-primary)] font-semibold">
+                            {mod.code}
+                          </span>
+                          <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                            {mod.label}
+                          </span>
+                        </div>
+                        <p className="text-xs text-[var(--ink-secondary)] mt-0.5 leading-snug">
+                          {mod.detail}
+                        </p>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+
           <button
             type="button"
             className="menu-button"
@@ -116,7 +232,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
           </button>
 
           <ul id="site-menu" ref={menuRef} className="site-menu">
-            {NAV_LINKS.map((link) => {
+            {PRIMARY_LINKS.map((link) => {
               const active = pathname === link.href;
               return (
                 <li key={link.href}>
@@ -130,6 +246,26 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                 </li>
               );
             })}
+
+            {!isWide && (
+              <li className="pt-2 mt-1 border-t border-[var(--border-hairline)]">
+                <p className="px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+                  Intelligence Suite
+                </p>
+                <div className="grid grid-cols-1 gap-0.5">
+                  {SUITE_MODULES.slice(1).map((mod) => (
+                    <Link
+                      key={mod.href}
+                      href={mod.href}
+                      aria-current={pathname === mod.href ? "page" : undefined}
+                      className="block px-3 py-1.5 text-sm text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] rounded-md"
+                    >
+                      {mod.code}. {mod.label}
+                    </Link>
+                  ))}
+                </div>
+              </li>
+            )}
 
             {user ? (
               <>

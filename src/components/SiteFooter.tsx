@@ -13,13 +13,13 @@ export function SiteFooter() {
               Organizational Intelligence as a Service
             </span>
           </div>
-          <p className="text-sm text-[var(--ink-secondary)] max-w-md">
-            See what&apos;s broken. Design what comes next. Built for founders
-            transitioning from centralized control to adaptive, human-agent
-            operating models.
+          <p className="text-sm text-[var(--ink-secondary)] max-w-md leading-relaxed">
+            See what&apos;s broken. Design what comes next. Built for founders and
+            executive teams transitioning from centralized control to adaptive,
+            evidence-governed human-agent operating models.
           </p>
           <p className="text-xs font-mono text-[var(--ink-muted)]">
-            Methodology v1.0.0 · Proprietary Diagnostic Indicators
+            Canonical Schema v1.1.0 · Methodology v1.0.0 · Proprietary Diagnostic Indicators
           </p>
         </div>
 

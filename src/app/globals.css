@@ -191,6 +191,35 @@ textarea:user-invalid {
   text-underline-offset: 6px;
 }
 
+.suite-button {
+  anchor-name: --orgx-suite-btn;
+}
+
+.suite-popover {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.75rem;
+  inset-block-start: anchor(--orgx-suite-btn bottom);
+  inset-inline-start: anchor(--orgx-suite-btn left);
+  inline-size: min(92dvw, 38rem);
+  max-inline-size: calc(100dvw - 2rem);
+  margin-block-start: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.625rem;
+  background: var(--bg-surface);
+  box-shadow: 0 22px 44px -14px rgba(15, 23, 42, 0.18);
+  z-index: 60;
+}
+
+.suite-popover[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 @media (forced-colors: active) {
   .site-menu a[aria-current="page"] {
     outline: 2px solid Highlight;

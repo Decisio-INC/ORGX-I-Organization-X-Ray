@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #faf9f5;
+  --bg-canvas: #f5f4ef;
   --bg-surface: #ffffff;
-  --bg-subtle: #f2f0e8;
-  --ink-primary: #0f172a;
-  --ink-secondary: #475569;
-  --ink-muted: #64748b;
-  --border-hairline: #e2dfd5;
-  --border-strong: #cbd5e1;
-  --accent-primary: #1d3557;
-  --accent-primary-hover: #14263f;
+  --bg-subtle: #ebe8df;
+  --navy-deep: #071426;
+  --navy-surface: #0b2242;
+  --navy-accent: #133769;
+  --ink-primary: #0b162a;
+  --ink-secondary: #3b4b63;
+  --ink-muted: #5c6c84;
+  --border-hairline: #dfd9cc;
+  --border-strong: #c2cbd9;
+  --accent-primary: #143668;
+  --accent-primary-hover: #0d264b;
   --accent-signal: #2563eb;
   --status-critical: #b91c1c;
   --status-developing: #b45309;
@@ -89,14 +92,69 @@ textarea:user-invalid {
   border-color: var(--status-critical);
 }
 
-/* Responsive popover-based navbar following modern-web-guidance */
+/* Executive translucent blue navbar + responsive popover */
 .site-header {
-  border-block-end: 1px solid var(--border-hairline);
-  background: rgba(250, 249, 245, 0.94);
-  backdrop-filter: blur(8px);
+  border-block-end: 1px solid rgba(56, 189, 248, 0.18);
+  background: rgba(7, 22, 44, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f8fafc;
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
+}
+
+.exec-ribbon {
+  background: linear-gradient(90deg, rgba(14, 48, 94, 0.95) 0%, rgba(20, 68, 134, 0.9) 50%, rgba(11, 36, 72, 0.95) 100%);
+  border-block-end: 1px solid rgba(125, 211, 252, 0.22);
+  color: #e0f2fe;
+}
+
+.exec-hero-bg {
+  background-color: #07162c;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(37, 99, 235, 0.28), transparent 70%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+
+.exec-glass-panel {
+  background: rgba(10, 29, 58, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  box-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.65);
+}
+
+.exec-glass-band {
+  background: rgba(15, 45, 90, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+}
+
+@keyframes orgxFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.orgx-flow-line {
+  stroke-dasharray: 6 8;
+  animation: orgxFlow 1.6s linear infinite;
+}
+
+.orgx-flow-alert {
+  stroke-dasharray: 5 5;
+  animation: orgxFlow 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orgx-flow-line,
+  .orgx-flow-alert {
+    animation: none;
+  }
 }
 
 .header-inner {
@@ -107,7 +165,7 @@ textarea:user-invalid {
   max-inline-size: 76rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
-  min-block-size: 4.5rem;
+  min-block-size: 4.25rem;
 }
 
 .header-inner > * {
@@ -122,10 +180,10 @@ textarea:user-invalid {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.875rem;
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(125, 211, 252, 0.35);
   border-radius: 0.375rem;
-  background: var(--bg-surface);
-  color: var(--ink-primary);
+  background: rgba(15, 42, 82, 0.85);
+  color: #f8fafc;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -134,7 +192,7 @@ textarea:user-invalid {
 .site-menu {
   position: fixed;
   inset: auto;
-  inset-block-start: 4.75rem;
+  inset-block-start: 5.5rem;
   inset-block-start: anchor(--orgx-menu-btn bottom);
   inset-inline-end: 1.25rem;
   inline-size: min(85dvw, 22rem);
@@ -146,7 +204,8 @@ textarea:user-invalid {
   border: 1px solid var(--border-hairline);
   border-radius: 0.5rem;
   background: var(--bg-surface);
-  box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.16);
+  color: var(--ink-primary);
+  box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.28);
   overflow: auto;
   list-style: none;
 }
@@ -180,7 +239,17 @@ textarea:user-invalid {
   padding: 0;
   border: 0;
   background: transparent;
+  color: #e2e8f0;
   box-shadow: none;
+}
+
+.site-header.is-wide .site-menu a.nav-link {
+  color: #cbd5e1;
+}
+
+.site-header.is-wide .site-menu a.nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .site-menu a[aria-current="page"] {
@@ -189,6 +258,10 @@ textarea:user-invalid {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
+}
+
+.site-header.is-wide .site-menu a[aria-current="page"] {
+  color: #7dd3fc;
 }
 
 .suite-button {

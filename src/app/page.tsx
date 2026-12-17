@@ -8,6 +8,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { DIMENSION_KEYS, DIMENSION_METADATA } from "@/lib/domain/types";
+import { OrgInteractiveMap } from "@/components/OrgInteractiveMap";
 
 const SUITE_PILLARS = [
   {
@@ -86,77 +87,107 @@ const SUITE_PILLARS = [
 export default function HomePage() {
   return (
     <div>
-      {/* HERO */}
-      <section className="max-w-[76rem] mx-auto px-5 pt-16 pb-20 md:pt-24 md:pb-24 border-b border-[var(--border-hairline)]">
-        <div className="grid gap-12 lg:grid-cols-12 items-end">
-          <div className="lg:col-span-8 space-y-6">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-primary)] font-semibold">
-              Organizational Intelligence as a Service
-            </p>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-semibold tracking-tight text-[var(--ink-primary)] leading-[1.07]">
-              Your company is growing. Is your organization keeping up?
-            </h1>
-            <p className="text-lg sm:text-xl text-[var(--ink-secondary)] leading-relaxed max-w-2xl">
-              <strong className="font-semibold text-[var(--ink-primary)]">
-                See what&apos;s broken. Design what comes next.
-              </strong>{" "}
-              ORGX transforms fragmented operational signals into an executive
-              X-Ray of structural friction, decision latency, coordination tax,
-              and human-agent readiness—at software speed, without consulting
-              overhead.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href="/auth/sign-up"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-md transition-colors"
-              >
-                Run Your Organization X-Ray
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/sample-report"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[var(--ink-primary)] bg-[var(--bg-surface)] border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] rounded-md transition-colors"
-              >
-                Explore a Sample Report
-              </Link>
+      {/* EXECUTIVE NAVY HERO + LIVE INTERACTIVE CARTOGRAPHY */}
+      <section className="exec-hero-bg text-white border-b border-sky-200/15">
+        <div className="max-w-[76rem] mx-auto px-5 pt-14 pb-16 md:pt-20 md:pb-20 space-y-12">
+          <div className="grid gap-10 lg:grid-cols-12 items-end">
+            <div className="lg:col-span-8 space-y-6">
+              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-sky-300 font-semibold px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25">
+                Organizational Intelligence as a Service
+              </p>
+              <h1 className="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-semibold tracking-tight text-white leading-[1.06]">
+                Your company is growing. Is your organization keeping up?
+              </h1>
+              <p className="text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl">
+                <strong className="font-semibold text-white">
+                  See what&apos;s broken. Design what comes next.
+                </strong>{" "}
+                ORGX isolates exactly where approvals stall, cross-functional
+                silos drain maker capacity, and bounded AI agents deliver audited
+                payback—replacing 8-week consulting audits with an 18-minute
+                executive X-Ray.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <Link
+                  href="/auth/sign-up"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-950 bg-sky-400 hover:bg-sky-300 rounded-md transition-colors shadow-lg"
+                >
+                  Run Your Organization X-Ray
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/sample-report"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-sky-200/30 rounded-md transition-colors backdrop-blur-sm"
+                >
+                  Explore a Sample Report
+                </Link>
+              </div>
             </div>
-            <p className="text-xs font-mono text-[var(--ink-muted)] pt-2">
-              Self-service intake · ~15–20 minutes · Deterministic scoring +
-              evidence-traceable intelligence
-            </p>
+
+            {/* Translucent Blue Executive Spec Panel */}
+            <aside className="lg:col-span-4 exec-glass-band rounded-xl p-6 space-y-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-sky-300">
+                What Your Executive Team Receives
+              </p>
+              <dl className="space-y-3 text-sm border-t border-white/15 pt-3">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-300">Intake & Cadence</dt>
+                  <dd className="font-mono font-semibold text-white tabular-nums">
+                    ~18 Min · Self-Service
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-300">Scoring Engine</dt>
+                  <dd className="font-mono font-semibold text-white tabular-nums">
+                    Deterministic 0–100
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-300">Epistemic Rigor</dt>
+                  <dd className="font-mono font-semibold text-sky-300">
+                    Fact · Inference · Hypothesis
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-slate-300">Board Deliverables</dt>
+                  <dd className="font-mono font-semibold text-white">
+                    Dashboard · PDF · 15-Slide PPTX
+                  </dd>
+                </div>
+              </dl>
+            </aside>
           </div>
 
-          <aside className="lg:col-span-4 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-6 space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ink-muted)]">
-              Epistemic Architecture
-            </p>
-            <dl className="space-y-3 text-sm border-t border-[var(--border-hairline)] pt-3">
-              <div className="flex justify-between gap-4">
-                <dt className="text-[var(--ink-secondary)]">Scoring Engine</dt>
-                <dd className="font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
-                  Deterministic 0–100
-                </dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-[var(--ink-secondary)]">Diagnostic Scope</dt>
-                <dd className="font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
-                  6 Core Dimensions
-                </dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-[var(--ink-secondary)]">Evidence Standard</dt>
-                <dd className="font-mono font-semibold text-[var(--ink-primary)]">
-                  Fact · Inference · Hypothesis
-                </dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-[var(--ink-secondary)]">Canonical Output</dt>
-                <dd className="font-mono font-semibold text-[var(--ink-primary)]">
-                  Dashboard · PDF · PPTX
-                </dd>
-              </div>
-            </dl>
-          </aside>
+          {/* Translucent Blue Executive Diagnostic Banner */}
+          <div className="exec-glass-band rounded-xl px-6 py-4 grid gap-4 sm:grid-cols-3 text-sm">
+            <div className="border-l-2 border-sky-400 pl-3.5">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-sky-300">
+                01 · Decision Latency Audit
+              </p>
+              <p className="text-slate-100 mt-0.5">
+                Detects reversible approvals bottlenecked on founders despite formal RACI charts.
+              </p>
+            </div>
+            <div className="border-l-2 border-sky-400 pl-3.5">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-sky-300">
+                02 · Coordination Tax Mapping
+              </p>
+              <p className="text-slate-100 mt-0.5">
+                Quantifies maker hours lost to handoff rework, status rituals, and matrix drag.
+              </p>
+            </div>
+            <div className="border-l-2 border-sky-400 pl-3.5">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-sky-300">
+                03 · Human-Agent Blueprint
+              </p>
+              <p className="text-slate-100 mt-0.5">
+                Sequences standardized automation pilots before deploying autonomous agents.
+              </p>
+            </div>
+          </div>
+
+          {/* Live Dynamic Data Visualization & Interactive Organizational Cartography */}
+          <OrgInteractiveMap />
         </div>
       </section>
 
@@ -164,25 +195,24 @@ export default function HomePage() {
       <section className="max-w-[76rem] mx-auto px-5 py-16 md:py-20 border-b border-[var(--border-hairline)]">
         <div className="grid gap-12 md:grid-cols-12 items-start">
           <div className="md:col-span-5 space-y-4">
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
               The Scale-Up Inflection Trap
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[var(--ink-primary)] leading-tight">
               Built for 10–200 person organizations outgrowing founder-hub coordination.
             </h2>
             <p className="text-[var(--ink-secondary)] leading-relaxed">
-              Between seed alignment and institutional scale, informal cohesion
+              Between seed cohesion and institutional scale, informal alignment
               decays faster than structure adapts. Most leadership teams respond
               with mechanistic reflexes—adding management layers and recurring
-              status reviews that compound bureaucracy rather than restoring
-              throughput.
+              status reviews that compound bureaucracy instead of throughput.
             </p>
           </div>
           <div className="md:col-span-7 grid gap-4 sm:grid-cols-2">
             {[
               {
                 title: "Decision Latency & Founder Drag",
-                body: "Reversible pricing, hiring, and product choices queue behind executive sign-off for lack of explicit decision thresholds.",
+                body: "Reversible pricing, hiring, and product choices queue behind executive sign-off for lack of explicit authority thresholds.",
               },
               {
                 title: "Compounding Coordination Tax",
@@ -199,7 +229,7 @@ export default function HomePage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-6 space-y-2"
+                className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] border-l-4 border-l-[var(--accent-primary)] rounded-lg p-6 space-y-2 shadow-xs"
               >
                 <h3 className="font-semibold text-[var(--ink-primary)]">
                   {item.title}
@@ -214,41 +244,43 @@ export default function HomePage() {
       </section>
 
       {/* SIX DIMENSIONS */}
-      <section className="max-w-[76rem] mx-auto px-5 py-16 md:py-20 border-b border-[var(--border-hairline)]">
-        <div className="max-w-2xl space-y-3 mb-10">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-            Diagnostic Framework · Methodology v1.0.0
-          </p>
-          <h2 className="font-serif text-3xl font-semibold text-[var(--ink-primary)]">
-            Six dimensions of an adaptive human-agent operating model
-          </h2>
-          <p className="text-[var(--ink-secondary)] leading-relaxed">
-            ORGX treats the enterprise as a complex adaptive system—separating
-            reproducible quantitative rules from bounded specialist-agent
-            interpretation.
-          </p>
-        </div>
+      <section className="bg-[#091c38] text-white border-b border-sky-200/15">
+        <div className="max-w-[76rem] mx-auto px-5 py-16 md:py-20">
+          <div className="max-w-2xl space-y-3 mb-10">
+            <p className="font-mono text-xs uppercase tracking-widest text-sky-300">
+              Diagnostic Framework · Methodology v1.0.0
+            </p>
+            <h2 className="font-serif text-3xl font-semibold text-white">
+              Six dimensions of an adaptive human-agent operating model
+            </h2>
+            <p className="text-slate-300 leading-relaxed">
+              ORGX models the enterprise as a complex adaptive system—separating
+              deterministic quantitative scoring from bounded specialist-agent
+              synthesis.
+            </p>
+          </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DIMENSION_KEYS.map((key, idx) => {
-            const dim = DIMENSION_METADATA[key];
-            return (
-              <div
-                key={key}
-                className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-6 space-y-2.5"
-              >
-                <span className="font-mono text-xs text-[var(--accent-primary)] font-semibold">
-                  0{idx + 1}
-                </span>
-                <h3 className="font-semibold text-lg text-[var(--ink-primary)]">
-                  {dim.label}
-                </h3>
-                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                  {dim.description}
-                </p>
-              </div>
-            );
-          })}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {DIMENSION_KEYS.map((key, idx) => {
+              const dim = DIMENSION_METADATA[key];
+              return (
+                <div
+                  key={key}
+                  className="bg-white/[0.06] backdrop-blur-sm border border-sky-200/15 rounded-lg p-6 space-y-2.5"
+                >
+                  <span className="font-mono text-xs text-sky-300 font-semibold">
+                    DIMENSION 0{idx + 1}
+                  </span>
+                  <h3 className="font-semibold text-lg text-white">
+                    {dim.label}
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    {dim.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -277,7 +309,10 @@ export default function HomePage() {
               desc: "One SHA-256 checksummed canonical diagnostic object synchronizes your live dashboard, PDF briefing, and PPTX deck.",
             },
           ].map((feat) => (
-            <div key={feat.title} className="space-y-3">
+            <div
+              key={feat.title}
+              className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-6 space-y-3"
+            >
               <feat.icon
                 className="w-5 h-5 text-[var(--accent-primary)]"
                 aria-hidden="true"
@@ -297,7 +332,7 @@ export default function HomePage() {
       <section className="max-w-[76rem] mx-auto px-5 py-16 md:py-20 border-b border-[var(--border-hairline)]">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
           <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
               Modular Platform Architecture
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[var(--ink-primary)]">
@@ -316,7 +351,7 @@ export default function HomePage() {
           {SUITE_PILLARS.map((group) => (
             <div
               key={group.pillar}
-              className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl p-6 space-y-4"
+              className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] border-t-4 border-t-[var(--accent-primary)] rounded-xl p-6 space-y-4"
             >
               <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold border-b border-[var(--border-hairline)] pb-3">
                 {group.pillar}
@@ -350,9 +385,9 @@ export default function HomePage() {
 
       {/* DELIVERABLES + PRICING PREVIEW */}
       <section className="max-w-[76rem] mx-auto px-5 py-16 md:py-20">
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl p-8 md:p-12 grid gap-10 md:grid-cols-2 items-center">
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl p-8 md:p-12 grid gap-10 md:grid-cols-2 items-center shadow-xs">
           <div className="space-y-4">
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
               Executive Deliverables
             </p>
             <h2 className="font-serif text-3xl font-semibold text-[var(--ink-primary)]">
@@ -377,27 +412,30 @@ export default function HomePage() {
             </ul>
           </div>
 
-          <div className="bg-[var(--bg-subtle)] border border-[var(--border-hairline)] rounded-lg p-6 space-y-4">
-            <h3 className="font-semibold text-[var(--ink-primary)]">
-              Self-service engagement, structured like an advisory practice
+          <div className="bg-[#091c38] text-white rounded-xl p-7 space-y-4 border border-sky-300/20">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-sky-300">
+              Self-Service Engagement Model
+            </p>
+            <h3 className="font-serif text-2xl font-semibold text-white">
+              Structured like an advisory practice, delivered as software
             </h3>
-            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-              Initiate a complimentary preview, commission a full one-time
-              Explorer X-Ray (<span className="font-mono tabular-nums">$49</span>),
-              or activate Pro (<span className="font-mono tabular-nums">$149/month</span>)
-              for longitudinal re-assessments, PowerPoint decks, and the full
-              intelligence suite.
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Initiate a complimentary preview, commission a one-time Explorer
+              X-Ray (<span className="font-mono text-white tabular-nums">$49</span>),
+              or activate Pro (<span className="font-mono text-white tabular-nums">$149/month</span>)
+              for longitudinal re-assessments, PowerPoint executive decks, and
+              full intelligence-suite access.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/auth/sign-up"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-md"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-slate-950 bg-sky-400 hover:bg-sky-300 rounded-md transition-colors"
               >
                 Run Your Organization X-Ray
               </Link>
               <Link
                 href="/pricing"
-                className="inline-flex items-center px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-md"
+                className="inline-flex items-center px-5 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-sky-200/30 rounded-md transition-colors"
               >
                 View Pricing
               </Link>

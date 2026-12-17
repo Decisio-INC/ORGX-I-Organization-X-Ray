@@ -140,15 +140,30 @@ export function SiteHeader({ user }: SiteHeaderProps) {
       ref={headerRef}
       className={`site-header ${isWide ? "is-wide" : ""}`}
     >
+      {/* Translucent Executive Blue Command Ribbon */}
+      <div className="exec-ribbon">
+        <div className="max-w-[76rem] mx-auto px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+          <span className="tracking-[0.14em] uppercase text-sky-100">
+            ORGX Intelligence · Diagnostic Architecture v1.1 · Human-Agent Operating Models
+          </span>
+          <Link
+            href="/sample-report"
+            className="text-sky-300 hover:text-white font-semibold whitespace-nowrap transition-colors"
+          >
+            Inspect Live Sample X-Ray →
+          </Link>
+        </div>
+      </div>
+
       <div ref={innerRef} className="header-inner">
         <Link
           href="/"
-          className="inline-flex items-baseline gap-2.5 text-[var(--ink-primary)] no-underline whitespace-nowrap"
+          className="inline-flex items-baseline gap-2.5 text-white no-underline whitespace-nowrap"
         >
-          <span className="font-mono text-sm font-semibold tracking-widest uppercase px-2 py-0.5 border border-[var(--ink-primary)] rounded-sm">
+          <span className="font-mono text-sm font-semibold tracking-widest uppercase px-2 py-0.5 border border-sky-300/50 bg-sky-500/10 text-white rounded-sm">
             ORGX
           </span>
-          <span className="hidden sm:inline text-xs font-medium tracking-wide text-[var(--ink-muted)] uppercase">
+          <span className="hidden sm:inline text-xs font-medium tracking-wider text-sky-200/80 uppercase">
             Organizational Intelligence
           </span>
         </Link>
@@ -158,7 +173,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
             <div className="relative">
               <button
                 type="button"
-                className="suite-button inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap rounded-md transition-colors cursor-pointer"
+                className="suite-button inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 whitespace-nowrap rounded-md transition-colors cursor-pointer"
                 {...({
                   popovertarget: "suite-popover",
                   popovertargetaction: "toggle",
@@ -172,7 +187,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                 id="suite-popover"
                 ref={suiteRef}
                 popover="auto"
-                className="suite-popover"
+                className="suite-popover text-[var(--ink-primary)]"
               >
                 <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--border-hairline)]">
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
@@ -239,7 +254,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className="block px-3 py-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap rounded-md transition-colors"
+                    className="nav-link block px-3 py-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap rounded-md transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -273,7 +288,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                   <Link
                     href="/dashboard"
                     aria-current={pathname.startsWith("/dashboard") ? "page" : undefined}
-                    className="block px-3 py-2 text-sm font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap"
+                    className="nav-link block px-3 py-2 text-sm font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap"
                   >
                     Dashboard
                   </Link>
@@ -283,7 +298,11 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                     type="button"
                     onClick={handleSignOut}
                     disabled={loggingOut}
-                    className="px-3 py-2 text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] whitespace-nowrap cursor-pointer"
+                    className={`px-3 py-2 text-sm font-medium whitespace-nowrap cursor-pointer ${
+                      isWide
+                        ? "text-slate-300 hover:text-white"
+                        : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                    }`}
                   >
                     {loggingOut ? "Signing out..." : "Sign out"}
                   </button>
@@ -295,7 +314,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                   <Link
                     href="/auth/sign-in"
                     aria-current={pathname === "/auth/sign-in" ? "page" : undefined}
-                    className="block px-3 py-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap"
+                    className="nav-link block px-3 py-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap"
                   >
                     Sign in
                   </Link>
@@ -303,7 +322,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                 <li>
                   <Link
                     href="/auth/sign-up"
-                    className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-md whitespace-nowrap transition-colors"
+                    className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-slate-950 bg-sky-400 hover:bg-sky-300 rounded-md whitespace-nowrap transition-colors shadow-sm"
                   >
                     Run Your Organization X-Ray
                   </Link>

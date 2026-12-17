@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Metadata } from "next";
 import { DIMENSION_KEYS, DIMENSION_METADATA } from "@/lib/domain/types";
+import { OrgInteractiveMap } from "@/components/OrgInteractiveMap";
 
 export const metadata: Metadata = {
   title: "Organization X-Ray (ORGX)",
@@ -21,105 +22,114 @@ const ALL_MODULES = [
 
 export default function ProductPage() {
   return (
-    <div className="max-w-[76rem] mx-auto px-5 py-16 space-y-16">
-      <header className="max-w-3xl space-y-4">
-        <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-          Flagship Product · ORGX
-        </p>
-        <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--ink-primary)] leading-[1.1]">
-          Understand your organization. Identify what slows it down.
-        </h1>
-        <p className="text-lg text-[var(--ink-secondary)] leading-relaxed">
-          ORGX translates structural coupling, decision-right ambiguity,
-          operational friction, and automation readiness into an evidence-linked
-          diagnostic built for founders and executives scaling from 10 to 200
-          people.
-        </p>
-        <div className="flex flex-wrap gap-3 pt-2">
-          <Link
-            href="/auth/sign-up"
-            className="px-5 py-3 text-sm font-semibold text-white bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-md transition-colors"
-          >
-            Run Your Organization X-Ray
-          </Link>
-          <Link
-            href="/sample-report"
-            className="px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] bg-[var(--bg-surface)] border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] rounded-md transition-colors"
-          >
-            Explore a Sample Report
-          </Link>
-        </div>
-      </header>
-
-      <section className="space-y-6">
-        <div className="space-y-2">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-            Diagnostic Taxonomy
-          </p>
-          <h2 className="font-serif text-2xl font-semibold">
-            What ORGX Diagnoses Across Your Operating System
-          </h2>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {DIMENSION_KEYS.map((key, idx) => {
-            const dim = DIMENSION_METADATA[key];
-            return (
-              <div
-                key={key}
-                className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-6 space-y-2"
+    <div>
+      {/* Executive Navy Product Hero + Live Map */}
+      <section className="exec-hero-bg text-white border-b border-sky-200/15">
+        <div className="max-w-[76rem] mx-auto px-5 py-16 space-y-10">
+          <header className="max-w-3xl space-y-4">
+            <p className="font-mono text-xs uppercase tracking-widest text-sky-300 font-semibold">
+              Flagship Product · ORGX
+            </p>
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.08]">
+              Understand your organization. Identify what slows it down.
+            </h1>
+            <p className="text-lg text-slate-200 leading-relaxed">
+              ORGX converts structural coupling, decision-right ambiguity,
+              operational friction, and automation readiness into an
+              evidence-linked diagnostic built for founders and executives
+              scaling from 10 to 200 people.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/auth/sign-up"
+                className="px-5 py-3 text-sm font-semibold text-slate-950 bg-sky-400 hover:bg-sky-300 rounded-md transition-colors"
               >
-                <span className="font-mono text-xs text-[var(--accent-primary)] font-semibold">
-                  0{idx + 1}
+                Run Your Organization X-Ray
+              </Link>
+              <Link
+                href="/sample-report"
+                className="px-5 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-sky-200/30 rounded-md transition-colors"
+              >
+                Explore a Sample Report
+              </Link>
+            </div>
+          </header>
+
+          <OrgInteractiveMap />
+        </div>
+      </section>
+
+      <div className="max-w-[76rem] mx-auto px-5 py-16 space-y-16">
+        <section className="space-y-6">
+          <div className="space-y-2">
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
+              Diagnostic Taxonomy
+            </p>
+            <h2 className="font-serif text-2xl font-semibold">
+              What ORGX Diagnoses Across Your Operating System
+            </h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {DIMENSION_KEYS.map((key, idx) => {
+              const dim = DIMENSION_METADATA[key];
+              return (
+                <div
+                  key={key}
+                  className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] border-l-4 border-l-[var(--accent-primary)] rounded-lg p-6 space-y-2"
+                >
+                  <span className="font-mono text-xs text-[var(--accent-primary)] font-semibold">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="font-semibold text-lg">{dim.label}</h3>
+                  <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                    {dim.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section
+          id="suite"
+          className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl p-8 space-y-6"
+        >
+          <div className="space-y-2 max-w-3xl">
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
+              Canonical Schema v1.1.0
+            </p>
+            <h2 className="font-serif text-2xl font-semibold">
+              Shared Organizational Intelligence Engine
+            </h2>
+            <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+              ORGX anchors an 8-module suite sharing the same tenant isolation,
+              evidence ledger, and bounded specialist-agent runtime—so insights
+              flow seamlessly from baseline diagnosis to operating-model design
+              and scenario stress testing.
+            </p>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {ALL_MODULES.map((m) => (
+              <Link
+                key={m.code}
+                href={m.href}
+                className="block p-4 rounded-lg border border-[var(--border-hairline)] hover:border-[var(--accent-primary)] bg-[var(--bg-canvas)] transition-colors space-y-1.5"
+              >
+                <span className="font-mono text-[11px] font-semibold text-[var(--accent-primary)]">
+                  MODULE {m.code}
                 </span>
-                <h3 className="font-semibold text-lg">{dim.label}</h3>
-                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                  {dim.description}
+                <h3 className="font-semibold text-sm text-[var(--ink-primary)]">
+                  {m.name}
+                </h3>
+                <p className="text-xs text-[var(--ink-secondary)] leading-snug">
+                  {m.role}
                 </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section
-        id="suite"
-        className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl p-8 space-y-6"
-      >
-        <div className="space-y-2 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-            Canonical Schema v1.1.0
-          </p>
-          <h2 className="font-serif text-2xl font-semibold">
-            Shared Organizational Intelligence Engine
-          </h2>
-          <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-            ORGX anchors an 8-module suite sharing the same tenant isolation,
-            evidence ledger, and bounded specialist-agent runtime—so insights
-            flow seamlessly from baseline diagnosis to operating-model design
-            and scenario stress testing.
-          </p>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {ALL_MODULES.map((m) => (
-            <Link
-              key={m.code}
-              href={m.href}
-              className="block p-4 rounded-lg border border-[var(--border-hairline)] hover:border-[var(--accent-primary)] bg-[var(--bg-canvas)] transition-colors space-y-1.5"
-            >
-              <span className="font-mono text-[11px] font-semibold text-[var(--accent-primary)]">
-                MODULE {m.code}
-              </span>
-              <h3 className="font-semibold text-sm text-[var(--ink-primary)]">
-                {m.name}
-              </h3>
-              <p className="text-xs text-[var(--ink-secondary)] leading-snug">
-                {m.role}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

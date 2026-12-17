@@ -3,25 +3,27 @@
 :root {
   --bg-canvas: #ffffff;
   --bg-surface: #ffffff;
-  --bg-paper: #fcfbf8;
-  --bg-subtle: #f6f4ee;
-  --bg-footer: #eaeef2;
-  --rri-navy: #14253a;
-  --rri-crimson: #9e1b1b;
-  --rri-crimson-hover: #7d1414;
-  --rri-steel: #657b8d;
-  --ink-primary: #14253a;
-  --ink-secondary: #30343b;
-  --ink-muted: #657b8d;
-  --border-hairline: #dcd6ca;
-  --border-strong: #c7c0b2;
-  --accent-primary: #14253a;
-  --accent-primary-hover: #1e3552;
-  --accent-signal: #9e1b1b;
-  --status-critical: #9e1b1b;
-  --status-developing: #b45309;
-  --status-established: #14253a;
-  --status-advanced: #1d3b36;
+  --bg-paper: #f8f8f5;
+  --bg-subtle: #f1efe9;
+  --bg-footer: #12151c;
+  --orgx-obsidian: #12151c;
+  --orgx-gold: #a87d2d;
+  --orgx-gold-deep: #8f6822;
+  --orgx-gold-bright: #d9b25f;
+  --orgx-emerald: #1f4d3f;
+  --orgx-slate: #5a606b;
+  --ink-primary: #12151c;
+  --ink-secondary: #333842;
+  --ink-muted: #5a606b;
+  --border-hairline: #e2dfd6;
+  --border-strong: #c9c4b8;
+  --accent-primary: #a87d2d;
+  --accent-primary-hover: #8f6822;
+  --accent-signal: #12151c;
+  --status-critical: #8c2d19;
+  --status-developing: #a87d2d;
+  --status-established: #333842;
+  --status-advanced: #1f4d3f;
 }
 
 @theme inline {
@@ -42,7 +44,7 @@ body {
   background-color: var(--bg-canvas);
   color: var(--ink-secondary);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -64,7 +66,7 @@ body {
   inset-inline-start: 1rem;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  background: var(--rri-navy);
+  background: var(--orgx-obsidian);
   color: #ffffff;
   font-weight: 600;
   text-decoration: none;
@@ -75,7 +77,7 @@ body {
 }
 
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 3px solid var(--rri-crimson);
+  outline: 3px solid var(--orgx-gold);
   outline-offset: 2px;
 }
 
@@ -93,11 +95,12 @@ textarea:user-invalid {
   border-color: var(--status-critical);
 }
 
-/* RRI-aligned clean white header bar with Prussian Navy border */
+/* ORGX Obsidian & Brushed Gold Sticky Architectural Bar */
 .site-header {
-  border-block-end: 1px solid #14253a;
+  border-block-start: 3px solid #a87d2d;
+  border-block-end: 1px solid #e2dfd6;
   background: #ffffff;
-  color: #14253a;
+  color: #12151c;
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
@@ -126,9 +129,9 @@ textarea:user-invalid {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.875rem;
-  border: 1px solid #14253a;
+  border: 1px solid #12151c;
   background: #ffffff;
-  color: #14253a;
+  color: #12151c;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -146,10 +149,10 @@ textarea:user-invalid {
   max-block-size: calc(100dvh - 6rem);
   margin-block-start: 0.5rem;
   padding: 0.75rem;
-  border: 1px solid #dcd6ca;
+  border: 1px solid #e2dfd6;
   background: #ffffff;
-  color: #14253a;
-  box-shadow: 0 18px 36px -12px rgba(20, 37, 58, 0.22);
+  color: #12151c;
+  box-shadow: 0 20px 40px -12px rgba(18, 21, 28, 0.18);
   overflow: auto;
   list-style: none;
 }
@@ -187,15 +190,15 @@ textarea:user-invalid {
 }
 
 .site-menu a.nav-link {
-  color: #14253a;
+  color: #12151c;
 }
 
 .site-menu a.nav-link:hover {
-  color: #9e1b1b;
+  color: #8f6822;
 }
 
 .site-menu a[aria-current="page"] {
-  color: #9e1b1b;
+  color: #8f6822;
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -216,10 +219,11 @@ textarea:user-invalid {
   max-inline-size: calc(100dvw - 2rem);
   margin-block-start: 0.5rem;
   padding: 1rem;
-  border: 1px solid #dcd6ca;
+  border: 1px solid #e2dfd6;
+  border-top: 2px solid #a87d2d;
   background: #ffffff;
-  color: #14253a;
-  box-shadow: 0 22px 44px -14px rgba(20, 37, 58, 0.2);
+  color: #12151c;
+  box-shadow: 0 22px 44px -14px rgba(18, 21, 28, 0.22);
   z-index: 60;
 }
 
@@ -227,87 +231,94 @@ textarea:user-invalid {
   display: block;
 }
 
-/* RRI Editorial Utilities & Buttons */
-.rri-btn-crimson {
+/* ORGX Obsidian & Gold Signature Action Primitives */
+.orgx-btn-gold {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.7rem 1.25rem;
-  background-color: #9e1b1b;
+  padding: 0.72rem 1.35rem;
+  background-color: #a87d2d;
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 600;
-  border: 1px solid #9e1b1b;
+  border: 1px solid #a87d2d;
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.orgx-btn-gold:hover {
+  background-color: #8f6822;
+  border-color: #8f6822;
+}
+
+.orgx-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.35rem;
+  background-color: #12151c;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid #12151c;
+  border-radius: 3px;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 150ms ease;
 }
 
-.rri-btn-crimson:hover {
-  background-color: #7d1414;
+.orgx-btn-primary:hover {
+  background-color: #252b38;
 }
 
-.rri-btn-primary {
+.orgx-btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.7rem 1.25rem;
-  background-color: #14253a;
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border: 1px solid #14253a;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 150ms ease;
-}
-
-.rri-btn-primary:hover {
-  background-color: #1e3552;
-}
-
-.rri-btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.7rem 1.25rem;
+  padding: 0.72rem 1.35rem;
   background-color: #ffffff;
-  color: #14253a;
+  color: #12151c;
   font-size: 0.875rem;
   font-weight: 600;
-  border: 1px solid #14253a;
+  border: 1px solid #c9c4b8;
+  border-radius: 3px;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.rri-btn-outline:hover {
-  background-color: #f6f4ee;
+.orgx-btn-outline:hover {
+  background-color: #f8f8f5;
+  border-color: #12151c;
 }
 
-.rri-input {
+.orgx-input {
   width: 100%;
   padding: 0.625rem 0.875rem;
-  border: 1px solid #c7c0b2;
+  border: 1px solid #c9c4b8;
+  border-radius: 3px;
   background-color: #ffffff;
-  color: #14253a;
+  color: #12151c;
 }
 
-.rri-hair {
+.orgx-hair {
   border: 0;
-  border-top: 1px solid #dcd6ca;
+  border-top: 1px solid #e2dfd6;
 }
 
-.rri-editorial-card {
-  transition: transform 180ms ease, box-shadow 180ms ease;
+.orgx-card {
+  border-radius: 4px;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
-.rri-editorial-card:hover {
+.orgx-card:hover {
   transform: translateY(-2px);
 }
 
 .orgx-modal::backdrop {
-  background: rgba(20, 37, 58, 0.45);
+  background: rgba(18, 21, 28, 0.58);
   backdrop-filter: blur(4px);
 }
 
@@ -316,7 +327,7 @@ textarea:user-invalid {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rri-editorial-card:hover {
+  .orgx-card:hover {
     transform: none;
   }
 }

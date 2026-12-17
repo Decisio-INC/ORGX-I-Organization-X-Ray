@@ -10,40 +10,46 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="max-w-5xl mx-auto px-5 py-12 sm:py-16">
-      <div className="max-w-3xl mb-10">
-        <div className="flex items-center gap-3 mb-4">
-          <span className="inline-block w-8 h-[2px] bg-[#9E1B1B]" aria-hidden="true" />
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9E1B1B]">
+      <div className="max-w-3xl mb-10 space-y-4">
+        <div className="flex items-center gap-3">
+          <span className="inline-block w-8 h-[2px] bg-[#A87D2D]" aria-hidden="true" />
+          <p className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#8F6822]">
             Institutional Mandate &amp; Architecture
           </p>
         </div>
-        <h1 className="font-serif text-3xl sm:text-[42px] font-bold text-[#14253A] leading-[1.12]">
+        <h1 className="font-serif text-3xl sm:text-[42px] font-bold text-[#12151C] leading-[1.12]">
           Built for Leaders Reshaping How Modern Organizations Operate
         </h1>
-        <p className="font-serif text-lg sm:text-xl text-[#475868] italic mt-3">
-          Organizational Intelligence as a Service
+        <p className="font-serif text-lg sm:text-xl text-[#5A606B] italic">
+          Organizational Intelligence as a Service — “See what&apos;s broken.
+          Design what comes next.”
+        </p>
+        <p className="text-base text-[#333842] leading-relaxed">
+          ORGX replaces manual, intuition-led advisory cycles with software
+          engineered from the ground up around complex adaptive systems science,
+          distributed decision rights, and human-agent operating-model design.
         </p>
       </div>
 
-      <hr className="rri-hair mb-10" />
+      <hr className="orgx-hair mb-10" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <aside className="lg:col-span-4 space-y-4">
-          <div className="border border-[#D4CEC2] bg-[#FCFBF8] p-6 space-y-3 shadow-[0_18px_38px_rgba(20,37,58,0.08)]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9E1B1B]">
+          <div className="border border-[#E2DFD6] border-t-2 border-t-[#A87D2D] bg-[#F8F8F5] p-6 space-y-3 shadow-[0_18px_38px_rgba(18,21,28,0.06)]">
+            <p className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#8F6822]">
               Design Discipline
             </p>
-            <h2 className="font-serif text-xl font-bold text-[#14253A]">
+            <h2 className="font-serif text-xl font-bold text-[#12151C]">
               Deterministic Rules + Bounded Specialist Agents
             </h2>
-            <p className="text-xs text-[#30343B] leading-relaxed">
+            <p className="text-xs text-[#333842] leading-relaxed">
               Every ORGX score is calculated by versioned code—never invented
               by a language model. AI specialists synthesize evidence while
               strictly tagging Fact, Inference, and Hypothesis.
             </p>
           </div>
-          <div className="border border-[#DCD6CA] bg-[#F6F4EE] p-5 text-xs text-[#30343B] leading-relaxed">
-            <p className="font-bold uppercase tracking-[0.12em] text-[#14253A] mb-2">
+          <div className="border border-[#E2DFD6] bg-[#F1EFE9] p-5 text-xs text-[#333842] leading-relaxed">
+            <p className="font-mono font-bold uppercase tracking-[0.12em] text-[#12151C] mb-2">
               Governance Principle
             </p>
             <p>
@@ -53,8 +59,8 @@ export default function AboutPage() {
           </div>
         </aside>
 
-        <article className="lg:col-span-8 space-y-6 text-base text-[#30343B] leading-[1.78]">
-          <p className="font-serif text-lg sm:text-[19px] text-[#14253A] leading-relaxed">
+        <article className="lg:col-span-8 space-y-6 text-base text-[#333842] leading-[1.78]">
+          <p className="font-serif text-lg sm:text-[19px] text-[#12151C] leading-relaxed">
             Organizations rarely stall because leaders lack ambition or talent.
             They stall when operating models, decision rights, and coordination
             flows fall behind the scale and velocity of the company.
@@ -68,14 +74,14 @@ export default function AboutPage() {
             durable operating leverage.
           </p>
           <p>
-            <strong className="text-[#14253A]">ORGX</strong> bridges the gap
+            <strong className="text-[#12151C]">ORGX</strong> bridges the gap
             between complex adaptive systems thinking and self-service software.
             Our platform guides leadership teams through the complete value
             chain—from a complimentary 5-minute Health Check to full diagnostic
             audits, longitudinal intelligence tracking, and human-agent
             operating-model redesign.
           </p>
-          <ul className="list-disc pl-5 space-y-2 text-sm text-[#30343B]">
+          <ul className="list-disc pl-5 space-y-2 text-sm text-[#333842]">
             <li>From rigid hierarchies to modular value streams.</li>
             <li>From centralized bottlenecks to explicit two-way-door decision rights.</li>
             <li>From meeting gridlock to evidence-backed operational flow.</li>
@@ -85,13 +91,13 @@ export default function AboutPage() {
       </div>
 
       <div className="mt-12 flex flex-wrap gap-3">
-        <Link href="/health-check" className="rri-btn-crimson">
+        <Link href="/health-check" className="orgx-btn-gold">
           Start Free 5-Min Health Check
         </Link>
-        <Link href="/product" className="rri-btn-primary">
+        <Link href="/product" className="orgx-btn-primary">
           Explore Organization X-Ray
         </Link>
-        <Link href="/pricing" className="rri-btn-outline">
+        <Link href="/pricing" className="orgx-btn-outline">
           View Plans &amp; Licensing
         </Link>
       </div>

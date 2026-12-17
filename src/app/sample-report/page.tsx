@@ -44,15 +44,21 @@ export default function SampleReportPage() {
 
       <header className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl p-8 grid gap-8 md:grid-cols-12 items-center">
         <div className="md:col-span-7 space-y-3">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-muted)]">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
             Sample Diagnostic Report · {diagnostic.methodologyVersion}
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[var(--ink-primary)]">
             {name}
           </h1>
           <p className="text-sm text-[var(--ink-secondary)]">
             {profile.industry} · {profile.headcountBand} employees ·{" "}
             {profile.growthStage} · Model: {profile.operatingModelType}
+          </p>
+          <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Inspect a complete anonymized ORGX Deep Diagnostic specimen below—from
+            deterministic six-dimension index computation and structural
+            contradiction flags to evidence-linked AI specialist findings and
+            downloadable executive boardroom exports (PDF &amp; 15-slide PPTX).
           </p>
           <p className="text-sm text-[var(--ink-primary)] bg-[var(--bg-subtle)] p-3.5 rounded border border-[var(--border-hairline)]">
             <strong>Stated Challenge:</strong> {profile.primaryChallenge}

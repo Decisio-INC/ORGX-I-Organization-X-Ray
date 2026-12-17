@@ -40,23 +40,24 @@ export default function UnsubscribePage() {
 
   return (
     <div className="max-w-lg mx-auto px-5 py-16">
-      <div className="bg-white border border-[#DCD6CA] p-8 space-y-5">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9E1B1B]">
+      <div className="bg-white border border-[#E2DFD6] border-t-2 border-t-[#A87D2D] p-8 space-y-5">
+        <p className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#8F6822]">
           Communication Preferences
         </p>
-        <h1 className="font-serif text-3xl font-bold text-[#14253A]">
+        <h1 className="font-serif text-3xl font-bold text-[#12151C]">
           Manage Email &amp; Briefing Consent
         </h1>
-        <p className="text-sm text-[#30343B]">
-          We keep requested diagnostic delivery separate from optional
-          educational briefings. You may opt out at any time below.
+        <p className="text-sm text-[#333842] leading-relaxed">
+          We keep transactional delivery of requested diagnostics strictly
+          separate from optional educational briefings and follow-up insights.
+          You can inspect, pause, or revoke marketing consent below at any time.
         </p>
 
         {!leadId ? (
-          <p className="text-sm text-[#657B8D]">
+          <p className="text-sm text-[#5A606B]">
             Use the preference link inside your diagnostic summary email, or
             manage account privacy inside your{" "}
-            <Link href="/dashboard" className="underline text-[#14253A]">
+            <Link href="/dashboard" className="underline text-[#12151C]">
               Dashboard
             </Link>
             .
@@ -67,7 +68,7 @@ export default function UnsubscribePage() {
               type="button"
               disabled={loading}
               onClick={() => handleUpdate(true, false)}
-              className="rri-btn-primary disabled:opacity-60"
+              className="orgx-btn-primary disabled:opacity-60"
             >
               Unsubscribe From Sequences
             </button>
@@ -75,7 +76,7 @@ export default function UnsubscribePage() {
               type="button"
               disabled={loading}
               onClick={() => handleUpdate(false, true)}
-              className="rri-btn-outline disabled:opacity-60"
+              className="orgx-btn-outline disabled:opacity-60"
             >
               Enable Briefings
             </button>
@@ -85,7 +86,7 @@ export default function UnsubscribePage() {
         {status && (
           <p
             role="status"
-            className="text-sm text-[#14253A] bg-[#F6F4EE] border border-[#DCD6CA] p-3"
+            className="text-sm text-[#12151C] bg-[#F8F8F5] border border-[#E2DFD6] p-3"
           >
             {status}
           </p>

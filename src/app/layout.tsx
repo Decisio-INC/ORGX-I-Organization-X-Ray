@@ -46,8 +46,8 @@ function HeaderFallback() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <span className="font-serif font-bold text-lg text-[#14253A]">
-          ORGX
+        <span className="font-sans font-extrabold tracking-tight text-lg text-[#12151C]">
+          ORG<span className="text-[#A87D2D]">X</span>
         </span>
       </div>
     </header>

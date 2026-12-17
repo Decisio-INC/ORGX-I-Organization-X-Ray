@@ -37,17 +37,28 @@ async function MediaContent() {
 export default function MediaIntelligencePage() {
   return (
     <div className="max-w-[76rem] mx-auto px-5 py-14 space-y-10">
-      <header className="max-w-3xl space-y-3 border-b border-[var(--border-hairline)] pb-8">
+      <header className="max-w-3xl space-y-4 border-b border-[var(--border-hairline)] pb-8">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-          Product 3 · Video-to-Intelligence
+          Video-to-Intelligence · Structured Synthesis
         </p>
-        <h1 className="font-serif text-4xl font-semibold">
+        <h1 className="font-serif text-4xl font-semibold text-[var(--ink-primary)] leading-tight">
           Turn Authorized Videos, Podcasts &amp; Webinars into Organizational Intelligence
         </h1>
-        <p className="text-lg text-[var(--ink-secondary)]">
-          Extract key ideas, concepts, strategic insights, and actionable
-          recommendations—ready for export to PDF, PowerPoint, Markdown, and JSON.
-        </p>
+        <div className="space-y-3 text-base text-[var(--ink-secondary)] leading-relaxed">
+          <p>
+            Executive town halls, strategic offsites, and domain briefings hold
+            vital diagnostic clues about cross-functional friction and emerging
+            priorities—yet hours of recordings rarely convert into shared
+            operating decisions.
+          </p>
+          <p>
+            Following explicit rights attestation, Video-to-Intelligence distills
+            raw transcripts into structured frameworks, organizational
+            bottlenecks, strategic theses, and concrete next actions—ready for
+            board distribution via Markdown, JSON, PDF, and 15-slide PowerPoint
+            exports.
+          </p>
+        </div>
       </header>
 
       <Suspense

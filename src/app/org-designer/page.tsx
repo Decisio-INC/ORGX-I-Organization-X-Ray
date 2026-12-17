@@ -36,18 +36,28 @@ async function OrgDesignerContent() {
 export default function OrgDesignerPage() {
   return (
     <div className="max-w-[76rem] mx-auto px-5 py-14 space-y-10">
-      <header className="max-w-3xl space-y-3 border-b border-[var(--border-hairline)] pb-8">
+      <header className="max-w-3xl space-y-4 border-b border-[var(--border-hairline)] pb-8">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-          Product 5 · AI Organization Designer
+          AI Organization Designer · Target Operating Models
         </p>
-        <h1 className="font-serif text-4xl font-semibold">
-          Design Adaptive, Human-Agent Operating Models
+        <h1 className="font-serif text-4xl font-semibold text-[var(--ink-primary)] leading-tight">
+          Architect Adaptive, Human-Agent Operating Models
         </h1>
-        <p className="text-lg text-[var(--ink-secondary)]">
-          Generate and compare three concrete organizational structures—complete
-          with squad boundaries, decision rights, agent copilots, and migration
-          trade-offs.
-        </p>
+        <div className="space-y-3 text-base text-[var(--ink-secondary)] leading-relaxed">
+          <p>
+            Reorganizing around static departmental boxes preserves the very
+            silos that slow execution. The AI Organization Designer anchors your
+            diagnostic telemetry and primary constraints to model three distinct
+            operating topologies—evaluating cross-functional value streams,
+            embedded platform teams, and streamlined human-agent units.
+          </p>
+          <p>
+            For each structural option, inspect explicit span-of-control shifts,
+            delegated two-way-door decision rights, where bounded AI agents
+            augment team capacity, and concrete transition risks before altering
+            reporting lines.
+          </p>
+        </div>
       </header>
 
       <Suspense

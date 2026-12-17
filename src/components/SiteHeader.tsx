@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu } from "lucide-react";
+import { OrgxLogo } from "./OrgxLogo";
 
 interface SiteHeaderProps {
   user: { fullName: string; email: string } | null;
@@ -147,39 +148,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
     >
       <div ref={innerRef} className="header-inner">
         <Link href="/" className="flex items-center no-underline group shrink-0">
-          <span className="inline-flex items-center gap-3">
-            <svg
-              width="40"
-              height="40"
-              viewBox="0 0 44 44"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0 block"
-            >
-              <rect x="0" y="0" width="44" height="44" fill="#14253A" />
-              <rect x="0" y="40" width="44" height="4" fill="#9E1B1B" />
-              <text
-                x="22"
-                y="27"
-                textAnchor="middle"
-                fill="#FFFFFF"
-                fontFamily="Georgia, 'Times New Roman', serif"
-                fontWeight="700"
-                fontSize="18"
-                letterSpacing="-1"
-              >
-                OX
-              </text>
-            </svg>
-            <span className="flex flex-col justify-center gap-[4px]">
-              <span className="font-serif font-bold tracking-tight text-[19px] leading-[0.9] text-[#14253A]">
-                ORGX
-              </span>
-              <span className="font-sans font-bold uppercase text-[#9E1B1B] text-[8.5px] leading-none tracking-[0.24em] hidden sm:inline">
-                Organizational Intelligence
-              </span>
-            </span>
-          </span>
+          <OrgxLogo theme="light" subtitle="Organization X-Ray" />
         </Link>
 
         <nav aria-label="Primary" className="flex items-center gap-2">
@@ -187,7 +156,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
             <div className="relative">
               <button
                 type="button"
-                className="suite-button inline-flex items-center gap-1 px-2.5 py-2 text-[13px] font-medium text-[#14253A] hover:text-[#9E1B1B] whitespace-nowrap cursor-pointer"
+                className="suite-button inline-flex items-center gap-1 px-2.5 py-2 text-[13px] font-medium text-[#12151C] hover:text-[#8F6822] whitespace-nowrap cursor-pointer"
                 {...({
                   popovertarget: "suite-popover",
                   popovertargetaction: "toggle",
@@ -203,13 +172,13 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                 popover="auto"
                 className="suite-popover"
               >
-                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#DCD6CA]">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#657B8D]">
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#E2DFD6]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5A606B]">
                     Organizational Intelligence Suite
                   </span>
                   <Link
                     href="/product#suite"
-                    className="text-xs font-semibold text-[#9E1B1B] hover:underline"
+                    className="text-xs font-semibold text-[#8F6822] hover:underline"
                   >
                     Overview →
                   </Link>
@@ -222,16 +191,16 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                         key={mod.href}
                         href={mod.href}
                         aria-current={active ? "page" : undefined}
-                        className={`block p-2.5 border transition-colors ${
+                        className={`block p-2.5 border rounded transition-colors ${
                           active
-                            ? "border-[#14253A] bg-[#F6F4EE]"
-                            : "border-transparent hover:border-[#DCD6CA] hover:bg-[#FCFBF8]"
+                            ? "border-[#A87D2D] bg-[#F8F8F5]"
+                            : "border-transparent hover:border-[#E2DFD6] hover:bg-[#F8F8F5]"
                         }`}
                       >
-                        <span className="block text-sm font-semibold text-[#14253A]">
+                        <span className="block text-sm font-semibold text-[#12151C]">
                           {mod.label}
                         </span>
-                        <p className="text-xs text-[#30343B] mt-0.5 leading-snug">
+                        <p className="text-xs text-[#333842] mt-0.5 leading-snug">
                           {mod.detail}
                         </p>
                       </Link>
@@ -272,8 +241,8 @@ export function SiteHeader({ user }: SiteHeaderProps) {
             })}
 
             {!isWide && (
-              <li className="pt-2 mt-1 border-t border-[#DCD6CA]">
-                <p className="px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-[#657B8D]">
+              <li className="pt-2 mt-1 border-t border-[#E2DFD6]">
+                <p className="px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-[#5A606B]">
                   Platform Suite
                 </p>
                 <div className="grid grid-cols-1 gap-0.5">
@@ -282,7 +251,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                       key={mod.href}
                       href={mod.href}
                       aria-current={pathname === mod.href ? "page" : undefined}
-                      className="block px-2.5 py-1.5 text-sm text-[#30343B] hover:text-[#9E1B1B]"
+                      className="block px-2.5 py-1.5 text-sm text-[#333842] hover:text-[#8F6822]"
                     >
                       {mod.label}
                     </Link>
@@ -307,7 +276,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                     type="button"
                     onClick={handleSignOut}
                     disabled={loggingOut}
-                    className="px-2.5 py-2 text-[13px] font-medium text-[#657B8D] hover:text-[#9E1B1B] whitespace-nowrap cursor-pointer"
+                    className="px-2.5 py-2 text-[13px] font-medium text-[#5A606B] hover:text-[#8F6822] whitespace-nowrap cursor-pointer"
                   >
                     {loggingOut ? "Signing out..." : "Sign out"}
                   </button>
@@ -327,7 +296,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                 <li>
                   <Link
                     href="/health-check"
-                    className="rri-btn-crimson !py-2 !px-4 text-[13px] whitespace-nowrap"
+                    className="orgx-btn-gold !py-2 !px-4 text-[13px] whitespace-nowrap"
                   >
                     Free 5-Min Check
                   </Link>

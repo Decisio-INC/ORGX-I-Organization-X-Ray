@@ -37,18 +37,28 @@ export default function HowItWorksPage() {
 
   return (
     <div className="max-w-[76rem] mx-auto px-5 py-16 space-y-12">
-      <header className="max-w-3xl space-y-4">
+      <header className="max-w-3xl space-y-4 border-b border-[var(--border-hairline)] pb-8">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-          Methodology & Epistemic Rigor
+          Methodology &amp; Epistemic Rigor
         </p>
-        <h1 className="font-serif text-4xl font-semibold">
-          How ORGX turns organizational friction into transparent intelligence
+        <h1 className="font-serif text-4xl font-semibold text-[var(--ink-primary)] leading-tight">
+          How ORGX Turns Organizational Friction Into Auditable Intelligence
         </h1>
-        <p className="text-lg text-[var(--ink-secondary)]">
-          Scores are never invented by language models. Deterministic scoring
-          and bounded agent reasoning work together with explicit limitations
-          and evidence traceability.
-        </p>
+        <div className="space-y-3 text-base text-[var(--ink-secondary)] leading-relaxed">
+          <p>
+            Most AI business tools collapse scoring and narrative into one
+            ungrounded prompt, producing plausible prose with invisible numbers.
+            ORGX enforces a strict separation between deterministic calculation
+            and specialized agent synthesis.
+          </p>
+          <p>
+            Every index from 0 to 100, maturity threshold, evidence-coverage
+            ratio, and contradiction check is evaluated first by versioned
+            TypeScript rules—before specialist agents map your observed evidence
+            into a boardroom-ready PDF, slide deck, and prioritized 90-day
+            transformation roadmap.
+          </p>
+        </div>
       </header>
 
       <div className="grid gap-6 md:grid-cols-2">

@@ -31,13 +31,20 @@ const FAQS = [
 export default function FaqPage() {
   return (
     <div className="max-w-3xl mx-auto px-5 py-16 space-y-10">
-      <header className="space-y-3">
+      <header className="space-y-4 border-b border-[var(--border-hairline)] pb-6">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-          FAQ
+          FAQ · Epistemic Standards &amp; Governance
         </p>
-        <h1 className="font-serif text-4xl font-semibold">
-          Methodology, Security & Governance Questions
+        <h1 className="font-serif text-4xl font-semibold text-[var(--ink-primary)] leading-tight">
+          Methodology, Security &amp; Governance Questions
         </h1>
+        <p className="text-base text-[var(--ink-secondary)] leading-relaxed">
+          Executives adopting an AI-native diagnostic system need full
+          transparency into how scores are calculated, where boundaries are drawn
+          between verifiable evidence and strategic inference, and how sensitive
+          organizational data is isolated. Below are the principles governing
+          every ORGX deployment.
+        </p>
       </header>
 
       <dl className="space-y-6">

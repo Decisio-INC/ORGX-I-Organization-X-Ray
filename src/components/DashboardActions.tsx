@@ -40,7 +40,7 @@ export function StartAssessmentButton({
       type="button"
       onClick={handleStart}
       disabled={loading}
-      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#14253A] hover:bg-[#1e3552] cursor-pointer disabled:opacity-60"
+      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#12151C] hover:bg-[#252B38] rounded-[3px] cursor-pointer disabled:opacity-60"
     >
       <Plus className="w-4 h-4" aria-hidden="true" />
       <span>{loading ? "Creating..." : "New X-Ray"}</span>
@@ -119,7 +119,7 @@ export function PlanUpgradeSelector({
             type="button"
             disabled={loadingTier !== null}
             onClick={() => handleUpgrade("deep_diagnostic")}
-            className="px-2.5 py-1 text-xs font-semibold border border-[#14253A] bg-white text-[#14253A] hover:bg-[#F6F4EE] cursor-pointer"
+            className="px-2.5 py-1 text-xs font-semibold border border-[#12151C] bg-white text-[#12151C] hover:bg-[#F8F8F5] rounded-[3px] cursor-pointer"
           >
             {loadingTier === "deep_diagnostic"
               ? "Loading..."
@@ -133,7 +133,7 @@ export function PlanUpgradeSelector({
             type="button"
             disabled={loadingTier !== null}
             onClick={() => handleUpgrade("intelligence")}
-            className="px-2.5 py-1 text-xs font-semibold border border-[#9E1B1B] bg-[#9E1B1B] text-white hover:bg-[#7D1414] cursor-pointer"
+            className="px-2.5 py-1 text-xs font-semibold border border-[#A87D2D] bg-[#A87D2D] text-white hover:bg-[#8F6822] rounded-[3px] cursor-pointer"
           >
             {loadingTier === "intelligence"
               ? "Loading..."
@@ -145,7 +145,7 @@ export function PlanUpgradeSelector({
             type="button"
             disabled={loadingTier !== null}
             onClick={() => handleUpgrade("transformation")}
-            className="px-2.5 py-1 text-xs font-semibold border border-[#DCD6CA] text-[#14253A] bg-[#F6F4EE] hover:bg-[#EAE5DA] cursor-pointer"
+            className="px-2.5 py-1 text-xs font-semibold border border-[#E2DFD6] text-[#12151C] bg-[#F1EFE9] hover:bg-[#E2DFD6] rounded-[3px] cursor-pointer"
           >
             {loadingTier === "transformation"
               ? "Loading..."
@@ -154,7 +154,7 @@ export function PlanUpgradeSelector({
         )}
       </div>
       {message && (
-        <p role="status" className="text-[11px] font-mono text-[#657B8D]">
+        <p role="status" className="text-[11px] font-mono text-[#5A606B]">
           {message}
         </p>
       )}

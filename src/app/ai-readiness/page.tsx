@@ -36,18 +36,27 @@ async function AIReadinessContent() {
 export default function AIReadinessPage() {
   return (
     <div className="max-w-[76rem] mx-auto px-5 py-14 space-y-10">
-      <header className="max-w-3xl space-y-3 border-b border-[var(--border-hairline)] pb-8">
+      <header className="max-w-3xl space-y-4 border-b border-[var(--border-hairline)] pb-8">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-          Product 4 · AI Readiness Assessment
+          AI Readiness Audit · Governance &amp; Pre-Flight Assessment
         </p>
-        <h1 className="font-serif text-4xl font-semibold">
-          Evaluate Readiness for AI &amp; Agentic Workflows
+        <h1 className="font-serif text-4xl font-semibold text-[var(--ink-primary)] leading-tight">
+          Evaluate Structural Readiness Before Deploying AI &amp; Agentic Workflows
         </h1>
-        <p className="text-lg text-[var(--ink-secondary)]">
-          Five-pillar deterministic readiness scoring, security &amp; governance
-          blocker detection, and a bounded pilot blueprint before you deploy
-          production agents.
-        </p>
+        <div className="space-y-3 text-base text-[var(--ink-secondary)] leading-relaxed">
+          <p>
+            Automating unstandardized processes with ad-hoc prompts accelerates
+            exception queues and compliance exposure rather than operating
+            leverage. Before introducing autonomous or copilot workflows,
+            leadership teams need objective visibility into data accessibility,
+            process repeatability, security boundaries, and exception telemetry.
+          </p>
+          <p>
+            This audit applies five deterministic scoring pillars to detect hard
+            governance blockers early and outputs a bounded, reversible 60-day
+            pilot architecture tailored to your organization&apos;s actual maturity.
+          </p>
+        </div>
       </header>
 
       <Suspense

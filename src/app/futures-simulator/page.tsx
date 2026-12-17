@@ -36,18 +36,27 @@ async function FuturesContent() {
 export default function FuturesSimulatorPage() {
   return (
     <div className="max-w-[76rem] mx-auto px-5 py-14 space-y-10">
-      <header className="max-w-3xl space-y-3 border-b border-[var(--border-hairline)] pb-8">
+      <header className="max-w-3xl space-y-4 border-b border-[var(--border-hairline)] pb-8">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-          Product 8 · Strategic Futures Simulator
+          Strategic Futures Simulator · Scenario &amp; Resilience Stress-Testing
         </p>
-        <h1 className="font-serif text-4xl font-semibold">
+        <h1 className="font-serif text-4xl font-semibold text-[var(--ink-primary)] leading-tight">
           Stress-Test Your Operating Model Against Alternative Futures
         </h1>
-        <p className="text-lg text-[var(--ink-secondary)]">
-          Dynamic resilience forecasting across AI disruption shocks, macro
-          contractions, and hyper-growth demand surges—grounded in your ORGX
-          organizational telemetry.
-        </p>
+        <div className="space-y-3 text-base text-[var(--ink-secondary)] leading-relaxed">
+          <p>
+            Single-point annual operating plans shatter the moment competitive AI
+            compression, demand surges, or liquidity contractions shift the
+            external regime. True organizational resilience requires knowing
+            which decision structures crack first under stress.
+          </p>
+          <p>
+            Grounded in your live ORGX telemetry, test four structured macro and
+            technological shock scenarios to surface breaking points, early
+            warning thresholds, and no-regret structural hedges before crisis
+            conditions arrive.
+          </p>
+        </div>
       </header>
 
       <Suspense

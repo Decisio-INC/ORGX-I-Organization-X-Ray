@@ -235,9 +235,9 @@ export function IntelligenceSuiteWithModals() {
           return (
             <div
               key={pillar}
-              className="bg-white border border-[#DCD6CA] border-t-2 border-t-[#14253A] p-6 space-y-4 rri-editorial-card"
+              className="bg-white border border-[#E2DFD6] border-t-2 border-t-[#12151C] p-6 space-y-4 orgx-card"
             >
-              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#9E1B1B] border-b border-[#EAE5DA] pb-3">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#8F6822] border-b border-[#E2DFD6] pb-3">
                 {pillar}
               </h3>
               <ul className="space-y-2.5">
@@ -246,20 +246,20 @@ export function IntelligenceSuiteWithModals() {
                     <button
                       type="button"
                       onClick={() => setActiveModule(mod)}
-                      className="w-full text-left p-3 border border-transparent hover:border-[#DCD6CA] hover:bg-[#FCFBF8] transition-colors cursor-pointer group space-y-1.5"
+                      className="w-full text-left p-3 border border-transparent hover:border-[#E2DFD6] hover:bg-[#F8F8F5] transition-colors cursor-pointer group space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-[#14253A] group-hover:text-[#9E1B1B]">
+                        <span className="text-sm font-bold text-[#12151C] group-hover:text-[#8F6822]">
                           {mod.name}
                         </span>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9E1B1B] opacity-80 group-hover:opacity-100 shrink-0">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8F6822] opacity-80 group-hover:opacity-100 shrink-0">
                           Details →
                         </span>
                       </div>
-                      <p className="text-xs text-[#30343B] leading-relaxed">
+                      <p className="text-xs text-[#333842] leading-relaxed">
                         {mod.summary}
                       </p>
-                      <p className="font-mono text-[10px] text-[#657B8D] font-semibold">
+                      <p className="font-mono text-[10px] text-[#5A606B] font-semibold">
                         {mod.includedIn}
                       </p>
                     </button>
@@ -282,18 +282,18 @@ export function IntelligenceSuiteWithModals() {
           if (e.target === dialogRef.current) setActiveModule(null);
         }}
         aria-labelledby="modal-module-title"
-        className="orgx-modal m-auto max-w-2xl w-[92vw] bg-white text-[#14253A] border border-[#DCD6CA] p-0 shadow-2xl"
+        className="orgx-modal m-auto max-w-2xl w-[92vw] bg-white text-[#12151C] border border-[#E2DFD6] p-0 shadow-2xl"
       >
         {activeModule && (
           <div className="p-6 sm:p-8 space-y-5">
-            <div className="flex items-start justify-between gap-4 border-b border-[#EAE5DA] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#E2DFD6] pb-4">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#9E1B1B]">
+                <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#8F6822]">
                   {activeModule.pillar} · {activeModule.includedIn}
                 </p>
                 <h3
                   id="modal-module-title"
-                  className="font-serif text-2xl font-bold text-[#14253A] mt-1"
+                  className="font-serif text-2xl font-bold text-[#12151C] mt-1"
                 >
                   {activeModule.name}
                 </h3>
@@ -302,45 +302,45 @@ export function IntelligenceSuiteWithModals() {
                 type="button"
                 onClick={() => setActiveModule(null)}
                 aria-label="Close modal"
-                className="w-10 h-10 border border-[#DCD6CA] text-[#30343B] hover:bg-[#F6F4EE] flex items-center justify-center cursor-pointer"
+                className="w-10 h-10 border border-[#E2DFD6] text-[#333842] hover:bg-[#F1EFE9] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="bg-[#FCFBF8] border-l-2 border-[#9E1B1B] px-4 py-3">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#9E1B1B] mb-1">
+            <div className="bg-[#F8F8F5] border-l-2 border-[#A87D2D] px-4 py-3">
+              <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8F6822] mb-1">
                 Executive Decision Question
               </p>
-              <p className="text-sm font-medium text-[#14253A] leading-relaxed italic">
+              <p className="text-sm font-medium text-[#12151C] leading-relaxed italic">
                 “{activeModule.executiveQuestion}”
               </p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 text-sm">
-              <div className="bg-[#F6F4EE] border border-[#DCD6CA] p-4 space-y-2">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#657B8D]">
+              <div className="bg-[#F1EFE9] border border-[#E2DFD6] p-4 space-y-2">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5A606B]">
                   Required Inputs
                 </p>
-                <ul className="space-y-1.5 text-xs text-[#30343B]">
+                <ul className="space-y-1.5 text-xs text-[#333842]">
                   {activeModule.inputs.map((inp) => (
                     <li key={inp} className="flex items-start gap-2">
-                      <span className="text-[#9E1B1B] font-bold">·</span>
+                      <span className="text-[#8F6822] font-bold">·</span>
                       <span>{inp}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="bg-[#F6F4EE] border border-[#DCD6CA] p-4 space-y-2">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#657B8D]">
+              <div className="bg-[#F1EFE9] border border-[#E2DFD6] p-4 space-y-2">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5A606B]">
                   Deliverables &amp; Outputs
                 </p>
-                <ul className="space-y-1.5 text-xs text-[#30343B]">
+                <ul className="space-y-1.5 text-xs text-[#333842]">
                   {activeModule.deliverables.map((del) => (
                     <li key={del} className="flex items-start gap-1.5">
                       <CheckCircle2
-                        className="w-3.5 h-3.5 text-[#14253A] shrink-0 mt-0.5"
+                        className="w-3.5 h-3.5 text-[#1F4D3F] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{del}</span>
@@ -351,26 +351,26 @@ export function IntelligenceSuiteWithModals() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#657B8D]">
+              <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5A606B]">
                 Analytical Method
               </p>
-              <p className="text-sm text-[#30343B] leading-relaxed">
+              <p className="text-sm text-[#333842] leading-relaxed">
                 {activeModule.mechanics}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-[#EAE5DA]">
+            <div className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-[#E2DFD6]">
               <button
                 type="button"
                 onClick={() => setActiveModule(null)}
-                className="rri-btn-outline"
+                className="orgx-btn-outline"
               >
                 Close
               </button>
               <Link
                 href={activeModule.href}
                 onClick={() => setActiveModule(null)}
-                className="rri-btn-crimson inline-flex items-center gap-2"
+                className="orgx-btn-gold inline-flex items-center gap-2"
               >
                 Open {activeModule.name}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

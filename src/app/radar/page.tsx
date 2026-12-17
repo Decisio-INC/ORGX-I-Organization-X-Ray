@@ -43,18 +43,28 @@ async function RadarContent() {
 export default function RadarPage() {
   return (
     <div className="max-w-[76rem] mx-auto px-5 py-14 space-y-10">
-      <header className="max-w-3xl space-y-3 border-b border-[var(--border-hairline)] pb-8">
+      <header className="max-w-3xl space-y-4 border-b border-[var(--border-hairline)] pb-8">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-          Product 2 · Future of Work Radar
+          Future of Work Radar · Strategic Foresight
         </p>
-        <h1 className="font-serif text-4xl font-semibold">
+        <h1 className="font-serif text-4xl font-semibold text-[var(--ink-primary)] leading-tight">
           Continuous Strategic Foresight for Adaptive Leaders
         </h1>
-        <p className="text-lg text-[var(--ink-secondary)]">
-          Monitors organizational innovations, AI-native operating models,
-          agentic workflows, and human-agent collaboration—synthesized directly
-          into your company context.
-        </p>
+        <div className="space-y-3 text-base text-[var(--ink-secondary)] leading-relaxed">
+          <p>
+            Generic AI newsletters overwhelm leadership teams with hype rather than
+            operating implications. The Future of Work Radar curates verified
+            structural shifts across nine organizational domains—spanning
+            human-agent decision topologies, flatter value streams, compliance
+            gates, and supervisory ratios.
+          </p>
+          <p>
+            For organizations on <strong>ORGX Intelligence</strong> and{" "}
+            <strong>Transformation</strong> tiers, specialist synthesis agents
+            translate monitored signals directly into executive briefings
+            calibrated to your company headcount, growth stage, and industry.
+          </p>
+        </div>
       </header>
 
       <Suspense

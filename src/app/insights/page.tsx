@@ -40,17 +40,28 @@ const ESSAYS = [
 export default function InsightsPage() {
   return (
     <div className="max-w-[76rem] mx-auto px-5 py-16 space-y-12">
-      <header className="max-w-2xl space-y-3">
+      <header className="max-w-3xl space-y-4 border-b border-[var(--border-hairline)] pb-8">
         <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-primary)] font-semibold">
-          Insights & Research
+          Insights &amp; Research
         </p>
-        <h1 className="font-serif text-4xl font-semibold leading-tight">
-          Executive Briefings on Adaptive Organizations & Human-Agent Systems
+        <h1 className="font-serif text-4xl font-semibold leading-tight text-[var(--ink-primary)]">
+          Executive Briefings on Adaptive Organizations &amp; Human-Agent Systems
         </h1>
-        <p className="text-[var(--ink-secondary)] leading-relaxed">
-          Analytical field notes on structural drag, decision velocity,
-          organizational debt, and governed enterprise automation.
-        </p>
+        <div className="space-y-3 text-base text-[var(--ink-secondary)] leading-relaxed">
+          <p>
+            Drawing on empirical diagnostics across high-growth software,
+            industrial, and professional-service enterprises, ORGX Research
+            isolates why coordination velocity breaks down long before headcount
+            models predict it—and how leaders rebuild structural flow without
+            adding administrative bureaucracy.
+          </p>
+          <p>
+            Each field note below examines one recurring organizational failure
+            mode—approval latency, quadratic dependency taxes, and unstandardized
+            agent rollouts—translating systems theory into verifiable design
+            decisions.
+          </p>
+        </div>
       </header>
 
       <div className="grid gap-6 md:grid-cols-3">

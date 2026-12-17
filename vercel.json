@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/api/assessments/[id]/submit/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/assessments/[id]/export/pdf/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/media-briefs/[id]/export/[format]/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}

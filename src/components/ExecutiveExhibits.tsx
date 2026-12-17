@@ -5,10 +5,11 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, X } from "lucide-react";
 
 interface ModuleSpec {
-  code: string;
+  id: string;
   pillar: string;
   name: string;
   href: string;
+  includedIn: string;
   summary: string;
   executiveQuestion: string;
   inputs: string[];
@@ -18,32 +19,55 @@ interface ModuleSpec {
 
 const MODULE_SPECS: ModuleSpec[] = [
   {
-    code: "01",
+    id: "hc",
     pillar: "I. Diagnose",
-    name: "ORGX — Organization X-Ray",
-    href: "/auth/sign-up",
+    name: "ORGX Free Health Check",
+    href: "/health-check",
+    includedIn: "$0 · 5-Minute Acquisition Diagnostic",
     summary:
-      "Baseline 6-dimension diagnostic quantifying structural friction, decision latency, and AI readiness.",
+      "Fast 12-question check delivering your preliminary score, top 3 friction signals, and 1 priority action.",
     executiveQuestion:
-      "Where is our operating model losing velocity as we scale, and which structural shifts unlock flow in 30/60/90 days?",
+      "Where are our earliest scaling bottlenecks emerging right now before they compound?",
+    inputs: [
+      "12 fast indicators across all 6 organizational dimensions",
+      "Company headcount band & industry context",
+    ],
+    mechanics:
+      "Deterministic baseline rules surface your 3 sharpest friction signals and dynamically frame what deeper root-cause diagnostics can uncover.",
+    deliverables: [
+      "Preliminary Health Score & Maturity Indicator",
+      "Personalized Mini-Dashboard & Text Summary",
+    ],
+  },
+  {
+    id: "orgx",
+    pillar: "I. Diagnose",
+    name: "ORGX Deep Diagnostic",
+    href: "/auth/sign-up?plan=deep_diagnostic",
+    includedIn: "$499 one-time · ORGX Deep Diagnostic",
+    summary:
+      "Flagship 36–42 indicator audit quantifying structural drag, decision latency, and AI readiness.",
+    executiveQuestion:
+      "Where is our operating model losing velocity as we scale, and which shifts unlock flow in 30/60/90 days?",
     inputs: [
       "Company stage, headcount band, operating topology",
       "Adaptive 6-dimension executive intake (~18 min, save/resume)",
     ],
     mechanics:
-      "Deterministic versioned TypeScript rules compute 0–100 scores and detect structural contradictions; bounded specialist agents synthesize evidence-linked findings tagged Fact, Inference, or Hypothesis.",
+      "Deterministic versioned rules compute 0–100 scores and detect structural contradictions; bounded specialist agents synthesize evidence-linked findings tagged Fact, Inference, or Hypothesis.",
     deliverables: [
       "Interactive Diagnostic Dashboard",
-      "Executive PDF Briefing (15–25p)",
-      "15-Slide Boardroom PowerPoint",
-      "Canonical Diagnostic JSON (SHA-256)",
+      "Executive PDF Report (15–25p)",
+      "12–16 Slide Boardroom PowerPoint",
+      "Target Operating Model & 30/60/90-Day Roadmap",
     ],
   },
   {
-    code: "02",
+    id: "radar",
     pillar: "I. Diagnose",
     name: "Future of Work Radar",
     href: "/radar",
+    includedIn: "$299/mo ORGX Intelligence · $2,990/yr",
     summary:
       "Continuous strategic foresight tracking emerging agentic operating models and management practices.",
     executiveQuestion:
@@ -60,10 +84,11 @@ const MODULE_SPECS: ModuleSpec[] = [
     ],
   },
   {
-    code: "03",
+    id: "media",
     pillar: "I. Diagnose",
     name: "Video-to-Intelligence",
     href: "/media-intelligence",
+    includedIn: "ORGX Intelligence ($299/mo) & Transformation ($999/mo)",
     summary:
       "Converts executive briefings, webinars, and leadership talks into structured organizational takeaways.",
     executiveQuestion:
@@ -80,10 +105,11 @@ const MODULE_SPECS: ModuleSpec[] = [
     ],
   },
   {
-    code: "04",
+    id: "readiness",
     pillar: "II. Architect",
     name: "AI Readiness Audit",
     href: "/ai-readiness",
+    includedIn: "Included from Deep Diagnostic ($499) & Intelligence ($299/mo)",
     summary:
       "Five-pillar evaluation of data hygiene, workflow standardization, governance, and pilot readiness.",
     executiveQuestion:
@@ -100,10 +126,11 @@ const MODULE_SPECS: ModuleSpec[] = [
     ],
   },
   {
-    code: "05",
+    id: "designer",
     pillar: "II. Architect",
     name: "AI Organization Designer",
     href: "/org-designer",
+    includedIn: "Included in ORGX Transformation ($999/mo) & Partners",
     summary:
       "Generates target operating topologies, span-of-control shifts, and explicit decision-right charters.",
     executiveQuestion:
@@ -120,10 +147,11 @@ const MODULE_SPECS: ModuleSpec[] = [
     ],
   },
   {
-    code: "06",
+    id: "team-sim",
     pillar: "II. Architect",
     name: "Human-Agent Team Simulator",
     href: "/team-simulator",
+    includedIn: "Included in ORGX Transformation ($999/mo) & Partners",
     summary:
       "Stress-tests human-agent supervision ratios, reviewer queues, and escalation throughput.",
     executiveQuestion:
@@ -140,10 +168,11 @@ const MODULE_SPECS: ModuleSpec[] = [
     ],
   },
   {
-    code: "07",
+    id: "roi",
     pillar: "III. Quantify",
     name: "AI Automation ROI Calculator",
     href: "/roi-calculator",
+    includedIn: "Included in Deep Diagnostic ($499) & Transformation ($999/mo)",
     summary:
       "Deterministic unit-economics modeling across payback period, sensitivity bands, and risk-adjusted ROI.",
     executiveQuestion:
@@ -160,10 +189,11 @@ const MODULE_SPECS: ModuleSpec[] = [
     ],
   },
   {
-    code: "08",
+    id: "futures",
     pillar: "III. Quantify",
     name: "Strategic Futures Simulator",
     href: "/futures-simulator",
+    includedIn: "Included in ORGX Transformation ($999/mo) & Partners",
     summary:
       "Scenario-planning engine testing organizational resilience under macro, competitive, and AI shocks.",
     executiveQuestion:
@@ -205,34 +235,32 @@ export function IntelligenceSuiteWithModals() {
           return (
             <div
               key={pillar}
-              className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] border-t-2 border-t-[var(--brand-blue)] rounded-lg p-6 space-y-4"
+              className="bg-white border border-[#DCD6CA] border-t-2 border-t-[#14253A] p-6 space-y-4 rri-editorial-card"
             >
-              <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--brand-blue)] font-semibold border-b border-[var(--border-hairline)] pb-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#9E1B1B] border-b border-[#EAE5DA] pb-3">
                 {pillar}
               </h3>
               <ul className="space-y-2.5">
                 {mods.map((mod) => (
-                  <li key={mod.code}>
+                  <li key={mod.id}>
                     <button
                       type="button"
                       onClick={() => setActiveModule(mod)}
-                      className="w-full text-left p-3 rounded-md border border-transparent hover:border-[var(--border-hairline)] hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer group"
+                      className="w-full text-left p-3 border border-transparent hover:border-[#DCD6CA] hover:bg-[#FCFBF8] transition-colors cursor-pointer group space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-baseline gap-2">
-                          <span className="font-mono text-xs text-[var(--ink-muted)]">
-                            {mod.code}
-                          </span>
-                          <span className="text-sm font-semibold text-[var(--ink-primary)] group-hover:text-[var(--brand-blue)]">
-                            {mod.name}
-                          </span>
-                        </div>
-                        <span className="font-mono text-[10px] uppercase text-[var(--brand-blue)] opacity-75 group-hover:opacity-100">
+                        <span className="text-sm font-bold text-[#14253A] group-hover:text-[#9E1B1B]">
+                          {mod.name}
+                        </span>
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9E1B1B] opacity-80 group-hover:opacity-100 shrink-0">
                           Details →
                         </span>
                       </div>
-                      <p className="text-xs text-[var(--ink-secondary)] leading-relaxed pl-6 mt-1">
+                      <p className="text-xs text-[#30343B] leading-relaxed">
                         {mod.summary}
+                      </p>
+                      <p className="font-mono text-[10px] text-[#657B8D] font-semibold">
+                        {mod.includedIn}
                       </p>
                     </button>
                   </li>
@@ -254,18 +282,18 @@ export function IntelligenceSuiteWithModals() {
           if (e.target === dialogRef.current) setActiveModule(null);
         }}
         aria-labelledby="modal-module-title"
-        className="orgx-modal m-auto max-w-2xl w-[92vw] rounded-lg bg-[var(--bg-surface)] text-[var(--ink-primary)] border border-[var(--border-hairline)] p-0 shadow-2xl"
+        className="orgx-modal m-auto max-w-2xl w-[92vw] bg-white text-[#14253A] border border-[#DCD6CA] p-0 shadow-2xl"
       >
         {activeModule && (
           <div className="p-6 sm:p-8 space-y-5">
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#EAE5DA] pb-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--brand-blue)] font-semibold">
-                  Module {activeModule.code} · {activeModule.pillar}
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#9E1B1B]">
+                  {activeModule.pillar} · {activeModule.includedIn}
                 </p>
                 <h3
                   id="modal-module-title"
-                  className="font-serif text-2xl font-semibold text-[var(--ink-primary)] mt-1"
+                  className="font-serif text-2xl font-bold text-[#14253A] mt-1"
                 >
                   {activeModule.name}
                 </h3>
@@ -273,46 +301,46 @@ export function IntelligenceSuiteWithModals() {
               <button
                 type="button"
                 onClick={() => setActiveModule(null)}
-                aria-label="Close feature specification"
-                className="p-2 rounded-md border border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-canvas)] cursor-pointer"
+                aria-label="Close modal"
+                className="w-10 h-10 border border-[#DCD6CA] text-[#30343B] hover:bg-[#F6F4EE] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="bg-[var(--bg-canvas)] border-l-2 border-[var(--brand-blue)] px-4 py-3">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--brand-blue)] font-semibold mb-1">
+            <div className="bg-[#FCFBF8] border-l-2 border-[#9E1B1B] px-4 py-3">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#9E1B1B] mb-1">
                 Executive Decision Question
               </p>
-              <p className="text-sm font-medium text-[var(--ink-primary)] leading-relaxed">
+              <p className="text-sm font-medium text-[#14253A] leading-relaxed italic">
                 “{activeModule.executiveQuestion}”
               </p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 text-sm">
-              <div className="bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-md p-4 space-y-2">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+              <div className="bg-[#F6F4EE] border border-[#DCD6CA] p-4 space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#657B8D]">
                   Required Inputs
                 </p>
-                <ul className="space-y-1.5 text-xs text-[var(--ink-secondary)]">
+                <ul className="space-y-1.5 text-xs text-[#30343B]">
                   {activeModule.inputs.map((inp) => (
                     <li key={inp} className="flex items-start gap-2">
-                      <span className="text-[var(--brand-blue)] font-bold">·</span>
+                      <span className="text-[#9E1B1B] font-bold">·</span>
                       <span>{inp}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-md p-4 space-y-2">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
-                  Deliverables & Exports
+              <div className="bg-[#F6F4EE] border border-[#DCD6CA] p-4 space-y-2">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#657B8D]">
+                  Deliverables &amp; Outputs
                 </p>
-                <ul className="space-y-1.5 text-xs text-[var(--ink-secondary)]">
+                <ul className="space-y-1.5 text-xs text-[#30343B]">
                   {activeModule.deliverables.map((del) => (
                     <li key={del} className="flex items-start gap-1.5">
                       <CheckCircle2
-                        className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5"
+                        className="w-3.5 h-3.5 text-[#14253A] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{del}</span>
@@ -323,26 +351,26 @@ export function IntelligenceSuiteWithModals() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
-                Analytical & Agent Architecture
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#657B8D]">
+                Analytical Method
               </p>
-              <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+              <p className="text-sm text-[#30343B] leading-relaxed">
                 {activeModule.mechanics}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-[var(--border-hairline)]">
+            <div className="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-[#EAE5DA]">
               <button
                 type="button"
                 onClick={() => setActiveModule(null)}
-                className="px-4 py-2 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                className="rri-btn-outline"
               >
                 Close
               </button>
               <Link
                 href={activeModule.href}
                 onClick={() => setActiveModule(null)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[var(--brand-blue)] hover:bg-[var(--brand-blue-hover)] rounded-md transition-colors"
+                className="rri-btn-crimson inline-flex items-center gap-2"
               >
                 Open {activeModule.name}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -9,6 +9,10 @@ import {
   getAdminTelemetrySummary,
   isSupabaseConfigured,
 } from "@/lib/db/repository";
+import {
+  computeBusinessAnalytics,
+  listRecentLeads,
+} from "@/lib/crm/leads-repository";
 import { OpsConsoleClient } from "@/components/OpsConsoleClient";
 
 async function AdminContent() {
@@ -22,6 +26,8 @@ async function AdminContent() {
 
   const telemetry = getAdminTelemetrySummary();
   const funnel = computeFunnelAndEconomics();
+  const business = computeBusinessAnalytics();
+  const recentLeads = listRecentLeads(20);
   const proposals = listImprovementProposals();
   const mode = isSupabaseConfigured()
     ? "Supabase PostgreSQL + RLS"
@@ -94,6 +100,82 @@ async function AdminContent() {
               </p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-serif text-xl font-semibold">
+          Value Chain &amp; Lead Conversion Analytics
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { label: "Health Check Starts", value: business.freeAssessmentStarts },
+            { label: "Health Check Completions", value: business.freeAssessmentCompletions },
+            { label: "Email Capture Rate", value: `${business.emailCaptureRatePct}%` },
+            { label: "Marketing Consent Rate", value: `${business.marketingConsentRatePct}%` },
+            { label: "MRR (USD)", value: `$${business.mrrUsd}` },
+            { label: "ARR (USD)", value: `$${business.arrUsd}` },
+            { label: "Revenue / Customer", value: `$${business.revenuePerCustomerUsd}` },
+            { label: "Report Success Rate", value: `${business.reportGenerationSuccessPct}%` },
+          ].map((m) => (
+            <div
+              key={m.label}
+              className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-4"
+            >
+              <p className="font-mono text-[11px] uppercase text-[var(--ink-muted)]">
+                {m.label}
+              </p>
+              <p className="font-mono text-xl font-semibold mt-1">{m.value}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg p-5 space-y-3">
+          <p className="font-mono text-xs uppercase text-[var(--ink-muted)]">
+            CRM Lead Qualification Pipeline ({recentLeads.length} recent)
+          </p>
+          {recentLeads.length === 0 ? (
+            <p className="text-sm text-[var(--ink-secondary)]">
+              No Free Health Check leads captured yet.
+            </p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="border-b border-[var(--border-hairline)] font-mono uppercase text-[var(--ink-muted)]">
+                    <th className="py-2 pr-3">Company</th>
+                    <th className="py-2 pr-3">Email</th>
+                    <th className="py-2 pr-3">Size</th>
+                    <th className="py-2 pr-3">Score</th>
+                    <th className="py-2 pr-3">Fit</th>
+                    <th className="py-2 pr-3">Stage</th>
+                    <th className="py-2">Consent</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-hairline)]">
+                  {recentLeads.map((lead) => (
+                    <tr key={lead.id}>
+                      <td className="py-2 pr-3 font-semibold">{lead.companyName}</td>
+                      <td className="py-2 pr-3 font-mono">{lead.email}</td>
+                      <td className="py-2 pr-3">{lead.companySize}</td>
+                      <td className="py-2 pr-3 font-mono">
+                        {lead.preliminaryScore ?? "—"}
+                      </td>
+                      <td className="py-2 pr-3 font-mono">{lead.qualificationTier}</td>
+                      <td className="py-2 pr-3 font-mono">{lead.funnelStage}</td>
+                      <td className="py-2 font-mono">
+                        {lead.unsubscribed
+                          ? "unsubscribed"
+                          : lead.marketingConsent
+                          ? "opted-in"
+                          : "transactional-only"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </section>
 

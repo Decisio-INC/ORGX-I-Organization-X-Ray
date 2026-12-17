@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { getEntitlements } from "@/lib/billing/plans";
 import {
   RADAR_CATEGORIES,
   RADAR_CATEGORY_LABELS,
@@ -132,11 +133,11 @@ export function RadarClient({
         </div>
 
         {selectedOrg &&
-          selectedOrg.planTier !== "pro" &&
-          selectedOrg.planTier !== "business" && (
+          !getEntitlements(selectedOrg.planTier).canAccessRadarBriefings && (
             <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded px-3 py-2">
-              Personalized Radar Briefings require a <strong>Pro</strong> or{" "}
-              <strong>Business</strong> subscription.{" "}
+              Personalized Radar Briefings require an{" "}
+              <strong>ORGX Intelligence ($299/mo)</strong> or{" "}
+              <strong>Transformation / Partner</strong> subscription.{" "}
               <Link href="/dashboard" className="underline font-semibold">
                 Upgrade in Dashboard →
               </Link>

@@ -101,9 +101,17 @@ async function main() {
     assert.ok(resultsHeading?.includes("E2E Adaptive Corp"));
     assert.ok((await page.locator('svg[role="img"]').count()) >= 1);
 
-    // Dashboard & Pro Upgrade
+    // Product 0: ORGX Free Health Check (5-Minute Check + Lead Capture + Mini-Dashboard)
+    await page.goto(`${baseUrl}/health-check`, { waitUntil: "networkidle" });
+    await page.click('button:has-text("Preview My Preliminary Score")');
+    await page.fill("#hc-email", "hc-e2e@orgx.test");
+    await page.fill("#hc-company", "HealthCheck Corp");
+    await page.click('button:has-text("Unlock Free Mini-Dashboard")');
+    await page.waitForSelector('h3:has-text("Three Principal Friction Signals Detected")', { timeout: 10_000 });
+
+    // Dashboard & ORGX Intelligence Upgrade
     await page.goto(`${baseUrl}/dashboard`, { waitUntil: "networkidle" });
-    await page.click('button:has-text("Upgrade Pro ($149/mo)")');
+    await page.click('button:has-text("ORGX Intelligence ($299/mo)")');
     await page.waitForSelector('p[role="status"]', { timeout: 10_000 });
 
     // Product 2: Future of Work Radar Briefing Synthesis

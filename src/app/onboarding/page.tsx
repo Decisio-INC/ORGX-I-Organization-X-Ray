@@ -1,15 +1,35 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, useSyncExternalStore } from "react";
 import {
   GROWTH_STAGES,
   HEADCOUNT_BANDS,
   OPERATING_MODEL_TYPES,
 } from "@/lib/domain/types";
 
+const subscribeNoop = () => () => {};
+const ONBOARDING_PLANS = new Set([
+  "deep_diagnostic",
+  "intelligence",
+  "transformation",
+  "partner_starter",
+  "partner_pro",
+  "white_label",
+  "explorer",
+  "pro",
+  "business",
+]);
+
 export default function OnboardingPage() {
   const router = useRouter();
+  const planParam = useSyncExternalStore(
+    subscribeNoop,
+    () => new URLSearchParams(window.location.search).get("plan"),
+    () => null
+  );
+  const selectedPlan =
+    planParam && ONBOARDING_PLANS.has(planParam) ? planParam : null;
   const [organizationName, setOrganizationName] = useState("");
   const [industry, setIndustry] = useState("");
   const [headcountBand, setHeadcountBand] = useState<string>("26-75");
@@ -63,7 +83,10 @@ export default function OnboardingPage() {
         }),
       });
       const assessData = await assessRes.json();
-      if (assessRes.ok && assessData.assessment?.id) {
+      if (selectedPlan) {
+        router.push(`/dashboard?selectedPlan=${encodeURIComponent(selectedPlan)}`);
+        router.refresh();
+      } else if (assessRes.ok && assessData.assessment?.id) {
         router.push(`/assessments/${assessData.assessment.id}`);
         router.refresh();
       } else {

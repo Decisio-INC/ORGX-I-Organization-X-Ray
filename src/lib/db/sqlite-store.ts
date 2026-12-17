@@ -395,6 +395,49 @@ export function getSqliteDb(customPath?: string): DatabaseSync {
       checksum text not null,
       created_at text not null
     );
+
+    create table if not exists leads (
+      id text primary key,
+      email text not null unique,
+      full_name text,
+      company_name text not null,
+      company_size text not null,
+      industry text not null,
+      lead_source text not null default 'direct',
+      funnel_stage text not null default 'CAPTURE',
+      qualification_tier text not null default 'standard',
+      product_interest text not null default 'deep_diagnostic',
+      marketing_consent integer not null default 0,
+      consent_timestamp text,
+      unsubscribed integer not null default 0,
+      preliminary_score real,
+      health_check_summary text,
+      conversion_history text not null default '[]',
+      created_at text not null,
+      updated_at text not null
+    );
+
+    create table if not exists health_checks (
+      id text primary key,
+      lead_id text references leads(id) on delete set null,
+      answers_json text not null,
+      result_json text not null,
+      created_at text not null
+    );
+
+    create table if not exists email_sequences (
+      id text primary key,
+      lead_id text not null references leads(id) on delete cascade,
+      step_day integer not null,
+      template_key text not null,
+      subject text not null,
+      body_preview text not null,
+      requires_marketing_consent integer not null default 1,
+      status text not null default 'queued',
+      scheduled_for text not null,
+      sent_at text,
+      created_at text not null
+    );
   `);
 
   dbInstance = db;

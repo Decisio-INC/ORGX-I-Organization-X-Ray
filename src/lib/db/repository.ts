@@ -812,6 +812,35 @@ export async function activatePlanForOrganization(params: {
       .get(params.organizationId) as { name: string; created_by: string } | undefined;
     const owner = orgRow ? getUserById(orgRow.created_by) : null;
     if (owner && orgRow) {
+      const nextFunnelStage =
+        params.planTier === "transformation"
+          ? "TRANSFORM"
+          : params.planTier === "partner_starter" ||
+            params.planTier === "partner_pro" ||
+            params.planTier === "white_label" ||
+            params.planTier === "business"
+          ? "EXPAND"
+          : params.planTier === "intelligence" || params.planTier === "pro"
+          ? "RETAIN"
+          : "CONVERT";
+
+      const leadRow = db
+        .prepare(`select id, conversion_history from leads where email = ?`)
+        .get(owner.email.toLowerCase()) as
+        | { id: string; conversion_history: string }
+        | undefined;
+      if (leadRow) {
+        const hist = JSON.parse(leadRow.conversion_history || "[]") as unknown[];
+        hist.push({
+          planTier: params.planTier,
+          amountCents: params.amountCents,
+          convertedAt: now,
+        });
+        db.prepare(
+          `update leads set funnel_stage = ?, product_interest = ?, conversion_history = ?, updated_at = ? where id = ?`
+        ).run(nextFunnelStage, params.planTier, JSON.stringify(hist), now, leadRow.id);
+      }
+
       await sendTransactionalEmail({
         to: owner.email,
         organizationId: params.organizationId,

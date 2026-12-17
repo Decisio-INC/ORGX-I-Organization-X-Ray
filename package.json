@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test tests/scoring.test.ts tests/repository-isolation.test.ts tests/agents.test.ts tests/reports.test.ts tests/billing.test.ts tests/ops-security.test.ts tests/radar.test.ts tests/media-intelligence.test.ts tests/ai-readiness.test.ts tests/org-designer.test.ts tests/team-simulator.test.ts tests/roi-calculator.test.ts tests/futures-simulator.test.ts",
+    "test": "tsx --test tests/scoring.test.ts tests/repository-isolation.test.ts tests/agents.test.ts tests/reports.test.ts tests/billing.test.ts tests/ops-security.test.ts tests/radar.test.ts tests/media-intelligence.test.ts tests/ai-readiness.test.ts tests/org-designer.test.ts tests/team-simulator.test.ts tests/roi-calculator.test.ts tests/futures-simulator.test.ts tests/health-check-crm.test.ts",
     "test:e2e": "tsx tests/e2e-browser.ts"
   },
   "dependencies": {

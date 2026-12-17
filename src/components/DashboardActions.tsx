@@ -40,13 +40,21 @@ export function StartAssessmentButton({
       type="button"
       onClick={handleStart}
       disabled={loading}
-      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] rounded-md cursor-pointer disabled:opacity-60"
+      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#14253A] hover:bg-[#1e3552] cursor-pointer disabled:opacity-60"
     >
       <Plus className="w-4 h-4" aria-hidden="true" />
       <span>{loading ? "Creating..." : "New X-Ray"}</span>
     </button>
   );
 }
+
+type UpgradeTier =
+  | "deep_diagnostic"
+  | "intelligence"
+  | "transformation"
+  | "partner_starter"
+  | "partner_pro"
+  | "white_label";
 
 export function PlanUpgradeSelector({
   organizationId,
@@ -59,7 +67,7 @@ export function PlanUpgradeSelector({
   const [loadingTier, setLoadingTier] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
-  async function handleUpgrade(tier: "explorer" | "pro" | "business") {
+  async function handleUpgrade(tier: UpgradeTier) {
     setLoadingTier(tier);
     setMessage(null);
     try {
@@ -74,7 +82,6 @@ export function PlanUpgradeSelector({
         return;
       }
       if (data.mode === "stripe_unconfigured") {
-        // Explicit dev-mode fallback confirmation
         const simRes = await fetch("/api/billing/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -96,7 +103,7 @@ export function PlanUpgradeSelector({
     }
   }
 
-  if (currentTier === "business") {
+  if (currentTier === "white_label" || currentTier === "business") {
     return (
       <span className="text-xs font-mono text-emerald-800">
         All exports &amp; multi-org capacity active
@@ -111,25 +118,43 @@ export function PlanUpgradeSelector({
           <button
             type="button"
             disabled={loadingTier !== null}
-            onClick={() => handleUpgrade("explorer")}
-            className="px-2.5 py-1 text-xs font-semibold border border-[var(--border-strong)] rounded bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+            onClick={() => handleUpgrade("deep_diagnostic")}
+            className="px-2.5 py-1 text-xs font-semibold border border-[#14253A] bg-white text-[#14253A] hover:bg-[#F6F4EE] cursor-pointer"
           >
-            {loadingTier === "explorer" ? "Upgrading..." : "Unlock PDF ($49)"}
+            {loadingTier === "deep_diagnostic"
+              ? "Loading..."
+              : "Deep Diagnostic ($499)"}
           </button>
         )}
-        {(currentTier === "free" || currentTier === "explorer") && (
+        {(currentTier === "free" ||
+          currentTier === "deep_diagnostic" ||
+          currentTier === "explorer") && (
           <button
             type="button"
             disabled={loadingTier !== null}
-            onClick={() => handleUpgrade("pro")}
-            className="px-2.5 py-1 text-xs font-semibold border border-[var(--accent-primary)] text-[var(--accent-primary)] rounded bg-white hover:bg-blue-50/40 cursor-pointer"
+            onClick={() => handleUpgrade("intelligence")}
+            className="px-2.5 py-1 text-xs font-semibold border border-[#9E1B1B] bg-[#9E1B1B] text-white hover:bg-[#7D1414] cursor-pointer"
           >
-            {loadingTier === "pro" ? "Upgrading..." : "Upgrade Pro ($149/mo)"}
+            {loadingTier === "intelligence"
+              ? "Loading..."
+              : "ORGX Intelligence ($299/mo)"}
+          </button>
+        )}
+        {currentTier !== "transformation" && (
+          <button
+            type="button"
+            disabled={loadingTier !== null}
+            onClick={() => handleUpgrade("transformation")}
+            className="px-2.5 py-1 text-xs font-semibold border border-[#DCD6CA] text-[#14253A] bg-[#F6F4EE] hover:bg-[#EAE5DA] cursor-pointer"
+          >
+            {loadingTier === "transformation"
+              ? "Loading..."
+              : "Transformation ($999/mo)"}
           </button>
         )}
       </div>
       {message && (
-        <p role="status" className="text-[11px] font-mono text-[var(--ink-muted)]">
+        <p role="status" className="text-[11px] font-mono text-[#657B8D]">
           {message}
         </p>
       )}

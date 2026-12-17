@@ -2,11 +2,32 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, useSyncExternalStore } from "react";
 import { Eye, EyeOff } from "lucide-react";
+
+const PLAN_LABELS: Record<string, string> = {
+  free: "ORGX Free Health Check ($0)",
+  deep_diagnostic: "ORGX Deep Diagnostic ($499 one-time · Stripe Checkout after setup)",
+  intelligence: "ORGX Intelligence ($299/mo · Stripe Subscription after setup)",
+  transformation: "ORGX Transformation ($999/mo · Stripe Subscription after setup)",
+  partner_starter: "ORGX Partner Starter ($499/mo · Multi-org Stripe Subscription)",
+  partner_pro: "ORGX Partner Pro ($999/mo · Multi-org Stripe Subscription)",
+  white_label: "ORGX White Label ($2,499/mo · Enterprise Partner License)",
+  explorer: "Explorer ($49 one-time)",
+  pro: "Pro ($149/mo)",
+  business: "Business ($399/mo)",
+};
+
+const subscribeNoop = () => () => {};
 
 export default function SignUpPage() {
   const router = useRouter();
+  const planParam = useSyncExternalStore(
+    subscribeNoop,
+    () => new URLSearchParams(window.location.search).get("plan"),
+    () => null
+  );
+  const selectedPlan = planParam && PLAN_LABELS[planParam] ? planParam : null;
   const [fullName, setFullName] = useState("");
   const [roleTitle, setRoleTitle] = useState("");
   const [email, setEmail] = useState("");
@@ -30,7 +51,11 @@ export default function SignUpPage() {
         setError(data.error || "Unable to create account.");
         return;
       }
-      router.push("/onboarding");
+      const nextUrl =
+        selectedPlan && selectedPlan !== "free"
+          ? `/onboarding?plan=${encodeURIComponent(selectedPlan)}`
+          : "/onboarding";
+      router.push(nextUrl);
       router.refresh();
     } catch {
       setError("Network error while creating your account.");
@@ -50,9 +75,14 @@ export default function SignUpPage() {
             Run Your Organization X-Ray
           </h1>
           <p className="text-sm text-[var(--ink-secondary)]">
-            Create your founder or executive account to set up your
+            Create your account with email and password to configure your
             organization profile.
           </p>
+          {selectedPlan && (
+            <p className="text-xs font-mono text-[var(--brand-blue)] bg-[var(--brand-blue-soft)] border border-[var(--brand-blue)]/25 rounded px-3 py-2">
+              Selected tier: {PLAN_LABELS[selectedPlan]}
+            </p>
+          )}
         </header>
 
         <div aria-live="polite">

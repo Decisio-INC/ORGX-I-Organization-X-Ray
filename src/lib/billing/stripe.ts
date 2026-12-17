@@ -10,6 +10,7 @@ export async function createStripeCheckoutSession(params: {
   organizationName: string;
   userEmail: string;
   planTier: Exclude<PlanTier, "free">;
+  billingInterval?: "month" | "year";
   successUrl: string;
   cancelUrl: string;
 }): Promise<{ id: string; url: string }> {
@@ -19,6 +20,12 @@ export async function createStripeCheckoutSession(params: {
   }
 
   const plan = PLAN_CATALOG[params.planTier];
+  const useAnnual =
+    plan.billingMode === "subscription" &&
+    params.billingInterval === "year" &&
+    typeof plan.annualPriceUsd === "number";
+  const amountUsd = useAnnual && plan.annualPriceUsd ? plan.annualPriceUsd : plan.priceUsd;
+
   const form = new URLSearchParams();
   form.set("mode", plan.billingMode === "one_time" ? "payment" : "subscription");
   form.set("success_url", params.successUrl);
@@ -27,15 +34,19 @@ export async function createStripeCheckoutSession(params: {
   form.set("client_reference_id", params.organizationId);
   form.set("metadata[organizationId]", params.organizationId);
   form.set("metadata[planTier]", params.planTier);
+  form.set("metadata[billingInterval]", useAnnual ? "year" : plan.billingMode === "one_time" ? "once" : "month");
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price_data][currency]", "usd");
-  form.set("line_items[0][price_data][unit_amount]", String(plan.priceUsd * 100));
+  form.set("line_items[0][price_data][unit_amount]", String(amountUsd * 100));
   form.set(
     "line_items[0][price_data][product_data][name]",
-    `ORGX ${plan.name} — ${params.organizationName}`
+    `${plan.name} — ${params.organizationName}`
   );
   if (plan.billingMode === "subscription") {
-    form.set("line_items[0][price_data][recurring][interval]", "month");
+    form.set(
+      "line_items[0][price_data][recurring][interval]",
+      useAnnual ? "year" : "month"
+    );
   }
 
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {

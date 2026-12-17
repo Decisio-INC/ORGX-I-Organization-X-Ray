@@ -14,7 +14,18 @@ import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 
 const CheckoutSchema = z.object({
   organizationId: z.string().min(1),
-  planTier: z.enum(["explorer", "pro", "business"]),
+  planTier: z.enum([
+    "deep_diagnostic",
+    "intelligence",
+    "transformation",
+    "partner_starter",
+    "partner_pro",
+    "white_label",
+    "explorer",
+    "pro",
+    "business",
+  ]),
+  billingInterval: z.enum(["month", "year"]).optional(),
   devSimulate: z.boolean().optional(),
 });
 
@@ -59,6 +70,7 @@ export async function POST(req: Request) {
         organizationName: organization.name,
         userEmail: session.email,
         planTier: parsed.data.planTier,
+        billingInterval: parsed.data.billingInterval,
         successUrl: `${origin}/dashboard?billing=success&plan=${parsed.data.planTier}`,
         cancelUrl: `${origin}/pricing?billing=canceled`,
       });
@@ -69,12 +81,17 @@ export async function POST(req: Request) {
       });
     }
 
-    // Explicit local dev simulation when Stripe keys are absent (blocked on Vercel production)
     if (parsed.data.devSimulate && !process.env.VERCEL) {
+      const useAnnual =
+        plan.billingMode === "subscription" &&
+        parsed.data.billingInterval === "year" &&
+        typeof plan.annualPriceUsd === "number";
+      const amountUsd =
+        useAnnual && plan.annualPriceUsd ? plan.annualPriceUsd : plan.priceUsd;
       const result = await activatePlanForOrganization({
         organizationId: organization.id,
         planTier: parsed.data.planTier,
-        amountCents: plan.priceUsd * 100,
+        amountCents: amountUsd * 100,
         status: "succeeded",
         stripeCheckoutSessionId: `dev_sim_${Date.now()}_${organization.id.slice(0, 8)}`,
         actorUserId: session.userId,
@@ -90,7 +107,7 @@ export async function POST(req: Request) {
       {
         mode: "stripe_unconfigured",
         error:
-          "STRIPE_SECRET_KEY is not configured. Configure Stripe keys in .env.local for live payments, or pass devSimulate=true for local entitlement testing.",
+          "Stripe Checkout is awaiting live API keys in deployment settings.",
       },
       { status: 503 }
     );
@@ -99,7 +116,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
     return NextResponse.json(
-      { error: "Failed to initiate checkout." },
+      { error: "Unable to initiate Stripe checkout" },
       { status: 500 }
     );
   }

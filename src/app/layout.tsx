@@ -46,7 +46,7 @@ function HeaderFallback() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <span className="font-mono text-sm font-semibold tracking-widest uppercase px-2 py-0.5 border border-sky-300/40 text-white rounded-sm">
+        <span className="font-mono text-sm font-semibold tracking-widest uppercase px-2 py-0.5 border border-white/50 text-white rounded-sm">
           ORGX
         </span>
       </div>

@@ -140,30 +140,15 @@ export function SiteHeader({ user }: SiteHeaderProps) {
       ref={headerRef}
       className={`site-header ${isWide ? "is-wide" : ""}`}
     >
-      {/* Translucent Executive Blue Command Ribbon */}
-      <div className="exec-ribbon">
-        <div className="max-w-[76rem] mx-auto px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-          <span className="tracking-[0.14em] uppercase text-sky-100">
-            ORGX Intelligence · Diagnostic Architecture v1.1 · Human-Agent Operating Models
-          </span>
-          <Link
-            href="/sample-report"
-            className="text-sky-300 hover:text-white font-semibold whitespace-nowrap transition-colors"
-          >
-            Inspect Live Sample X-Ray →
-          </Link>
-        </div>
-      </div>
-
       <div ref={innerRef} className="header-inner">
         <Link
           href="/"
           className="inline-flex items-baseline gap-2.5 text-white no-underline whitespace-nowrap"
         >
-          <span className="font-mono text-sm font-semibold tracking-widest uppercase px-2 py-0.5 border border-sky-300/50 bg-sky-500/10 text-white rounded-sm">
+          <span className="font-mono text-sm font-semibold tracking-widest uppercase px-2 py-0.5 border border-white/60 bg-white/10 text-white rounded-sm">
             ORGX
           </span>
-          <span className="hidden sm:inline text-xs font-medium tracking-wider text-sky-200/80 uppercase">
+          <span className="hidden sm:inline text-xs font-medium tracking-wider text-blue-100 uppercase">
             Organizational Intelligence
           </span>
         </Link>
@@ -173,7 +158,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
             <div className="relative">
               <button
                 type="button"
-                className="suite-button inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 whitespace-nowrap rounded-md transition-colors cursor-pointer"
+                className="suite-button inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-white/90 hover:text-white hover:bg-white/12 whitespace-nowrap rounded-md transition-colors cursor-pointer"
                 {...({
                   popovertarget: "suite-popover",
                   popovertargetaction: "toggle",
@@ -195,7 +180,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                   </span>
                   <Link
                     href="/product#suite"
-                    className="text-xs font-semibold text-[var(--accent-primary)] hover:underline"
+                    className="text-xs font-semibold text-[var(--brand-blue)] hover:underline"
                   >
                     Overview →
                   </Link>
@@ -210,12 +195,12 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                         aria-current={active ? "page" : undefined}
                         className={`block p-2.5 rounded-md border transition-colors ${
                           active
-                            ? "border-[var(--accent-primary)] bg-[var(--bg-subtle)]"
+                            ? "border-[var(--brand-blue)] bg-[var(--brand-blue-soft)]"
                             : "border-transparent hover:border-[var(--border-hairline)] hover:bg-[var(--bg-canvas)]"
                         }`}
                       >
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[10px] text-[var(--accent-primary)] font-semibold">
+                          <span className="font-mono text-[10px] text-[var(--brand-blue)] font-semibold">
                             {mod.code}
                           </span>
                           <span className="text-sm font-semibold text-[var(--ink-primary)]">
@@ -288,7 +273,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                   <Link
                     href="/dashboard"
                     aria-current={pathname.startsWith("/dashboard") ? "page" : undefined}
-                    className="nav-link block px-3 py-2 text-sm font-semibold text-[var(--accent-primary)] hover:underline whitespace-nowrap"
+                    className="nav-link block px-3 py-2 text-sm font-semibold text-[var(--brand-blue)] hover:underline whitespace-nowrap"
                   >
                     Dashboard
                   </Link>
@@ -300,7 +285,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                     disabled={loggingOut}
                     className={`px-3 py-2 text-sm font-medium whitespace-nowrap cursor-pointer ${
                       isWide
-                        ? "text-slate-300 hover:text-white"
+                        ? "text-blue-100 hover:text-white"
                         : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
                     }`}
                   >
@@ -322,7 +307,11 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                 <li>
                   <Link
                     href="/auth/sign-up"
-                    className="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-slate-950 bg-sky-400 hover:bg-sky-300 rounded-md whitespace-nowrap transition-colors shadow-sm"
+                    className={`inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-md whitespace-nowrap transition-colors shadow-xs ${
+                      isWide
+                        ? "bg-white text-[var(--brand-blue)] hover:bg-[var(--brand-blue-soft)]"
+                        : "bg-[var(--brand-blue)] text-white hover:bg-[var(--brand-blue-hover)]"
+                    }`}
                   >
                     Run Your Organization X-Ray
                   </Link>
